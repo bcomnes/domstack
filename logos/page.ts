@@ -46,8 +46,8 @@ export default function page () {
       `../site/logos/${illustrationFile(slug)}`, label, 1200, 630, `../site/logos/${illustrationFile(slug, true)}`,
     ]))}
     ${gallery('Layer diagrams', [
-      [`${logos}layers.png`, 'Illuminated layers', 1536, 1024],
-      [`${logos}layers-arch.png`, 'Books beneath a Gothic arch', 1536, 1024],
+      [`${logos}layers.webp`, 'Illuminated layers', 1536, 1024],
+      [`${logos}layers-arch.webp`, 'Books beneath a Gothic arch', 1536, 1024],
     ])}
     ${gallery('Wordmarks and icons', [
       [`${icons}domstack-social.png`, 'Horizontal wordmark', 1200, 630],

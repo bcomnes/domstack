@@ -17,3 +17,12 @@ test('the homepage keeps referral links and navigates to the documentation', asy
   await expect(page).toHaveURL(`${siteURL}/docs/`)
   await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://domstack.net/docs/')
 })
+
+test('flat pages point to the extensionless URLs served by Neocities', async ({ page, siteURL }) => {
+  for (const path of ['/CHANGELOG', '/CONTRIBUTING', '/docs/migrations/v11-migration', '/docs/migrations/v12-migration']) {
+    expect((await page.goto(`${siteURL}${path}.html`))?.status()).toBe(200)
+    const canonical = `https://domstack.net${path}`
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', canonical)
+    await expect(page.locator('head meta[property="og:url"]')).toHaveAttribute('content', canonical)
+  }
+})

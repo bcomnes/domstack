@@ -39,6 +39,8 @@ test('site shell declares one absolute canonical URL matching og:url', async () 
     ['/', '', '/'],
     ['/docs/layouts/', '', '/docs/layouts/'],
     ['/docs/layouts/', '/project', '/project/docs/layouts/'],
+    ['/CHANGELOG.html', '', '/CHANGELOG'],
+    ['/docs/migrations/v12-migration.html', '/project', '/project/docs/migrations/v12-migration'],
   ])
   for (const [url, basePath, path] of pages) {
     const output = await rootLayout({
