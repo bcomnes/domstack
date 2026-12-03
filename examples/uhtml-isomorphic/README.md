@@ -1,6 +1,6 @@
 # uhtml-isomorphic Example
 
-This example demonstrates how to use [uhtml-isomorphic](https://github.com/WebReflection/uhtml-isomorphic) with DOMStack for isomorphic component rendering.
+This example demonstrates how to use [uhtml-isomorphic](https://github.com/WebReflection/uhtml-isomorphic) with domstack for isomorphic component rendering.
 
 ## Overview
 
@@ -101,10 +101,10 @@ render(container, myComponent('World'))
 ## Learn More
 
 - [uhtml-isomorphic Documentation](https://github.com/WebReflection/uhtml-isomorphic)
-- [DOMStack Documentation](https://github.com/bcomnes/domstack)
+- [domstack Documentation](https://github.com/bcomnes/domstack)
 
 ## Related Examples
 
-Check out these other DOMStack examples:
+Check out these other domstack examples:
 - basic - Core features demonstration
 - string-layouts - Simple template string layouts

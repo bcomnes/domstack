@@ -1,7 +1,7 @@
 {
   "name": "@domstack/worker-example",
   "version": "0.0.0",
-  "description": "DOMStack Web Workers Example",
+  "description": "domstack Web Workers Example",
   "type": "module",
   "scripts": {
     "start": "npm run watch",

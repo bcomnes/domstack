@@ -25,7 +25,7 @@ const JSPage = async ({
     <section class="explanation">
       <h2>What is a JavaScript Page?</h2>
       <p>
-        The JavaScript page type is the most powerful and flexible option in DOMStack.
+        The JavaScript page type is the most powerful and flexible option in domstack.
         It allows you to:
       </p>
       <ul>
@@ -89,7 +89,7 @@ export default JSPage
 // Define page-specific variables
 const pageVars = {
   title: 'JavaScript Page Example',
-  description: 'Learn how to use JavaScript pages in DOMStack for dynamic content generation',
+  description: 'Learn how to use JavaScript pages in domstack for dynamic content generation',
   theme: /** @type {const} */ ('light'),
   badge: { label: 'Hands-on example', tone: /** @type {const} */ ('tip') },
   topics: ['TypeScript', 'JSDoc', 'Nested layouts'],

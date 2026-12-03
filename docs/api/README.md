@@ -54,9 +54,9 @@ It refuses common system directories, your home directory, the shared temp direc
 A failed build can leave partial output after cleanup.
 
 Build failures reject the promise, so the example reports the error and sets a nonzero exit code.
-If you're running more than one DOMStack build or watcher at a time, use separate output folders that aren't inside one another.
-If another DOMStack build or watcher is already using an overlapping folder, `build()` rejects with the error code `DOMSTACK_DESTINATION_IN_USE` rather than asking the watcher to rebuild.
-This check only coordinates DOMStack processes run by the same user on the same machine.
+If you're running more than one domstack build or watcher at a time, use separate output folders that aren't inside one another.
+If another domstack build or watcher is already using an overlapping folder, `build()` rejects with the error code `DOMSTACK_DESTINATION_IN_USE` rather than asking the watcher to rebuild.
+This check only coordinates domstack processes run by the same user on the same machine.
 The `DomStackOpts` and `Results` types are available from the type-only `@domstack/static/types.js` entry.
 
 ## Watch sessions
@@ -78,7 +78,7 @@ try {
 }
 ```
 
-If `8080` is busy, DOMStack picks a free port, so use `watchInfo.url` to get the actual address.
+If `8080` is busy, domstack picks a free port, so use `watchInfo.url` to get the actual address.
 For automatic rebuilds without a server, use `site.watch({ serve: false })`; the URL will be `null`.
 
 Read `site.watchInfo` for the current session's state, ID, and preview URLs, or `null` when nothing is running.

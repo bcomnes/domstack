@@ -25,7 +25,7 @@ The callback receives four fields:
 - `changes`: On `kind: 'reset'`, rebuild the index from `pages`.
   On `kind: 'delta'`, update entries for the new or affected pages in `changes.upserted` and delete the IDs in `changes.removed`.
 - `setState(next)`: Take a snapshot of your index to reuse on the next build.
-  DOMStack keeps that snapshot only if the current build succeeds.
+  domstack keeps that snapshot only if the current build succeeds.
 
 Use `page.sourceId` as the index key: a read-only source-relative path such as `docs/data/README.md`, using `/` separators on every platform.
 `changes.removed` contains these same IDs.

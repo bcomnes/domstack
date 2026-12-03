@@ -2,18 +2,18 @@
 // These have the lowest precedence in the variable resolution order
 
 export default {
-  siteName: 'DOMStack Web Workers',
-  description: 'Examples of using Web Workers with DOMStack',
-  author: 'DOMStack Team',
+  siteName: 'domstack Web Workers',
+  description: 'Examples of using Web Workers with domstack',
+  author: 'domstack Team',
   defaultLayout: 'root'
 }
 
 // Alternatively, you can use an async function that returns an object:
 // export default async function() {
 //   return {
-//     siteName: 'DOMStack Web Workers',
-//     description: 'Examples of using Web Workers with DOMStack',
-//     author: 'DOMStack Team',
+//     siteName: 'domstack Web Workers',
+//     description: 'Examples of using Web Workers with domstack',
+//     author: 'domstack Team',
 //     defaultLayout: 'root'
 //   }
 // }

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This example demonstrates how to customize the bundling process in DOMStack by configuring ESBuild options. Specifically, it shows how to use Node.js built-in modules in browser-side JavaScript by applying polyfills.
+This example demonstrates how to customize the bundling process in domstack by configuring ESBuild options. Specifically, it shows how to use Node.js built-in modules in browser-side JavaScript by applying polyfills.
 
 ## What This Example Shows
 
@@ -26,7 +26,7 @@ Proceed with caution!
 
 1. The `client.js` file imports a Node.js built-in module (`os`)
 2. The `esbuild.settings.js` file configures the `esbuild-plugin-polyfill-node` plugin
-3. During the build process, DOMStack uses these settings to polyfill Node.js modules
+3. During the build process, domstack uses these settings to polyfill Node.js modules
 4. The result is browser-compatible JavaScript that simulates Node.js APIs
 
 Open your developer tools to see something like this:

@@ -1,6 +1,6 @@
 # String Layouts Example
 
-This example demonstrates how to create layouts using simple string templates in DOMStack.
+This example demonstrates how to create layouts using simple string templates in domstack.
 
 ## Overview
 
@@ -8,7 +8,7 @@ String layouts provide a straightforward approach to creating HTML templates wit
 
 - Create a layout using template literals
 - Properly handle variables, scripts, and styles
-- Use the recommended structure for DOMStack layouts
+- Use the recommended structure for domstack layouts
 - Return plain HTML strings from layout functions
 
 ## Getting Started
@@ -68,8 +68,8 @@ String layouts keep the output path explicit:
 
 ## Learn More
 
-For more advanced component-based layouts, check out the other examples in the DOMStack repository, particularly:
+For more advanced component-based layouts, check out the other examples in the domstack repository, particularly:
 - basic
 - preact-isomorphic
 
-For complete documentation, visit the [DOMStack GitHub repository](https://github.com/bcomnes/domstack).
+For complete documentation, visit the [domstack GitHub repository](https://github.com/bcomnes/domstack).

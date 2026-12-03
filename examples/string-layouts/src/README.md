@@ -4,7 +4,7 @@ siteName: StringLayouts
 ---
 # String Layout Example
 
-This example demonstrates using pure JavaScript template literals for creating simple yet powerful layouts in DOMStack, without requiring a templating library.
+This example demonstrates using pure JavaScript template literals for creating simple yet powerful layouts in domstack, without requiring a templating library.
 
 ## What Are String Layouts?
 
@@ -30,7 +30,7 @@ String-based layouts provide several advantages:
 - **Simplicity**: Easy to read and understand HTML structure
 - **Flexibility**: Direct control over HTML output
 - **Performance**: Minimal overhead compared to complex templating systems
-- **Compatibility**: Works seamlessly with DOMStack's page system
+- **Compatibility**: Works seamlessly with domstack's page system
 - **No Dependencies**: Reduces bundle size by avoiding templating libraries
 
 ## Implementation

@@ -3,7 +3,7 @@ import { illustrationFile } from '../site/lib/illustration-file.ts'
 
 export const vars = {
   title: 'Logos',
-  description: 'Browse DOMStack’s illustrated folios, layer diagrams, wordmarks, and icons.',
+  description: 'Browse domstack’s illustrated folios, layer diagrams, wordmarks, and icons.',
 }
 
 type Artwork = [file: string, label: string, width: number, height: number, nightFile?: string]

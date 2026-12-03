@@ -22,7 +22,7 @@ Then apply the v12 changes below.
 
 ## Runtime requirements
 
-DOMStack v12 supports Node.js 22.22+ within the 22.x release line, and Node.js 24 or newer:
+domstack v12 supports Node.js 22.22+ within the 22.x release line, and Node.js 24 or newer:
 
 ```json
 {
@@ -145,7 +145,7 @@ export default function articleLayout ({ children }) {
 }
 ```
 
-DOMStack renders from the page outward and passes intermediate values unchanged between layouts.
+domstack renders from the page outward and passes intermediate values unchanged between layouts.
 All renderers receive the final resolved vars, with precedence:
 
 ```text
@@ -157,7 +157,7 @@ Watch mode follows the resolved chain and each layout's ordinary imported helper
 Missing parents, invalid parent names, and cycles fail the build.
 
 Existing single layouts and manual function composition from earlier versions continue to work.
-Migrate manually nested layouts to `parentLayout` so DOMStack can follow their full dependency chain for reliable rebuilds and manage their assets automatically.
+Migrate manually nested layouts to `parentLayout` so domstack can follow their full dependency chain for reliable rebuilds and manage their assets automatically.
 To migrate a manually nested layout, replace its parent call with `parentLayout`, return only its own wrapper, and remove explicit imports of the parent's layout CSS and client.
 Move manually merged defaults to the appropriate layout's `vars` export.
 Do not retain both the parent function call and `parentLayout`, because that renders the parent twice.
@@ -165,7 +165,7 @@ Manual composition remains responsible for its own vars, asset imports, and argu
 
 ## Keep layout dependencies explicit
 
-DOMStack only installs dependencies for its bundled defaults.
+domstack only installs dependencies for its bundled defaults.
 Your project is responsible for any packages imported by pages, layouts, globals, or browser clients.
 
 If your ejected layout or server-side pages import `htm/preact`, `preact`, or `preact-render-to-string`, keep those packages in your own `package.json`.
@@ -176,7 +176,7 @@ If you migrate those server-side templates to `fragtml`, replace those dependenc
 ## JSX runtime is opt-in
 
 Client `.jsx` and `.tsx` bundles are still supported through esbuild.
-DOMStack no longer configures Preact as the default JSX runtime.
+domstack no longer configures Preact as the default JSX runtime.
 
 If your browser client code uses JSX or TSX, install the runtime you want and configure it with `esbuild.settings`.
 
@@ -222,9 +222,9 @@ export default function esbuildSettingsOverride (settings: BuildOptions): BuildO
 
 ## mine.css v11 and optional CSS layers
 
-DOMStack v12 updates its bundled default stylesheet from mine.css v10 to v11.
+domstack v12 updates its bundled default stylesheet from mine.css v10 to v11.
 Sites that use the bundled default layout and stylesheet receive the update without changing their source.
-The migration steps below apply only when a project imports mine.css directly, has ejected DOMStack's defaults, or has customized behavior removed by mine.css v11.
+The migration steps below apply only when a project imports mine.css directly, has ejected domstack's defaults, or has customized behavior removed by mine.css v11.
 Review the complete [mine.css v11 migration guide](https://github.com/bcomnes/mine.css/blob/master/MIGRATION.md) in those cases.
 
 mine.css v11 is CSS-only.
@@ -240,12 +240,12 @@ Custom root layouts that use mine.css should include `<meta name="color-scheme" 
 If an ejected stylesheet uses Highlight.js, load a light theme normally and a dark theme conditionally instead of applying one dark theme in both modes.
 
 The optional mine.css layout remains a separate import.
-DOMStack's default stylesheet imports it explicitly, and ejected sites that want the same layout should continue to do so.
+domstack's default stylesheet imports it explicitly, and ejected sites that want the same layout should continue to do so.
 
 ### Optional cascade-layer pattern
 
 The main mine.css stylesheet places its framework rules in the low-priority `mine` layer.
-DOMStack's default stylesheet imports mine.css normally and places its optional layout and Highlight.js sidecars in `domstack.default`:
+domstack's default stylesheet imports mine.css normally and places its optional layout and Highlight.js sidecars in `domstack.default`:
 
 ```css
 @import 'mine.css';
@@ -257,7 +257,7 @@ DOMStack's default stylesheet imports mine.css normally and places its optional 
 Custom stylesheets do not have to use layers.
 Unlayered author rules override normal declarations in `mine` and `domstack.default`.
 
-Projects that want explicit layers can let each DOMStack stylesheet declare only its own scope:
+Projects that want explicit layers can let each domstack stylesheet declare only its own scope:
 
 ```css
 /* global.css */
@@ -281,7 +281,7 @@ Projects that want explicit layers can let each DOMStack stylesheet declare only
 ```
 
 No stylesheet needs to enumerate the other scopes.
-DOMStack loads default, global, layout, and page styles in that order, so the layers are first encountered with the corresponding low-to-high precedence.
+domstack loads default, global, layout, and page styles in that order, so the layers are first encountered with the corresponding low-to-high precedence.
 This is a recommended organizational pattern, not a migration requirement.
 
 mine.css v11 intentionally changes typography, forms, tables, media framing, motion, focus treatment, and the optional `.mine-layout` width.
@@ -307,7 +307,7 @@ export default function esbuildSettings (settings: BuildOptions): BuildOptions {
 }
 ```
 
-DOMStack does not set a rolling “modern browser” target by default. If your project needs specific
+domstack does not set a rolling “modern browser” target by default. If your project needs specific
 syntax lowering, set explicit esbuild targets in this settings file. See
 [esbuild's target docs](https://esbuild.github.io/api/#target) for accepted values.
 
@@ -341,7 +341,7 @@ export default function esbuildSettings (settings: BuildOptions): BuildOptions {
 }
 ```
 
-Replacing `loader` without spreading `settings.loader` intentionally discards DOMStack's defaults. Review imported image and font output after upgrading, especially if URLs or bundle sizes are deployment-sensitive.
+Replacing `loader` without spreading `settings.loader` intentionally discards domstack's defaults. Review imported image and font output after upgrading, especially if URLs or bundle sizes are deployment-sensitive.
 
 ---
 
@@ -365,7 +365,7 @@ The factory's data type and its inline pages' data type can differ: `PagesFuncti
 Source collation can also be typed explicitly with `GlobalDataFunction<Result, SourceVars, SourceContent>` and `GlobalDataFunctionParams<SourceVars, SourceContent>`.
 
 Manual composition remains supported: declare every key the called renderers need on the composing layout and forward its `data` argument.
-Prefer `parentLayout` so DOMStack discovers ancestor subscriptions and manages the complete layout chain automatically.
+Prefer `parentLayout` so domstack discovers ancestor subscriptions and manages the complete layout chain automatically.
 Static imports still track manually called parents and helpers, and changes to imported `global.data.*` helpers recompute subscribed values.
 
 Invalid declarations, missing keys, undeclared reads, and premature data access fail with `DomStackDataError` (`DOM_STACK_ERROR_DATA`), preserved inside the build's aggregate errors.
@@ -406,7 +406,7 @@ Most Markdown pages require no source changes. Sites should compare rendered out
 
 The alert plugin provides markup, not site-specific presentation.
 Import its styles or provide equivalent rules if you use alert blocks.
-See [Markdown settings](../settings/#markdown-it.settings.ts) for DOMStack's default plugin list and override API.
+See [Markdown settings](../settings/#markdown-it.settings.ts) for domstack's default plugin list and override API.
 
 ---
 
@@ -472,19 +472,19 @@ See [Programmatic test builds](../api/#test-builds) for the complete return shap
 
 ---
 
-## DOMStack manifest and service workers
+## domstack manifest and service workers
 
-v12 adds first-class site service-worker builds and an unstable-preview DOMStack manifest pipeline for static caching.
+v12 adds first-class site service-worker builds and an unstable-preview domstack manifest pipeline for static caching.
 
-The service-worker entrypoint and build API are stable. The DOMStack manifest API is not: its option shapes, schema, generated output, and runtime semantics may change outside of a major version while it is validated with real PWA use cases. Pin `@domstack/static` to an exact version if you rely on the manifest contract.
+The service-worker entrypoint and build API are stable. The domstack manifest API is not: its option shapes, schema, generated output, and runtime semantics may change outside of a major version while it is validated with real PWA use cases. Pin `@domstack/static` to an exact version if you rely on the manifest contract.
 
 ### Add a site service worker
 
-A service worker is the browser entrypoint that installs cache contents, intercepts requests, and applies offline/update behavior. DOMStack now discovers one `service-worker.*` source module anywhere under `src` and bundles it to the stable public URL `/service-worker.js`.
+A service worker is the browser entrypoint that installs cache contents, intercepts requests, and applies offline/update behavior. domstack now discovers one `service-worker.*` source module anywhere under `src` and bundles it to the stable public URL `/service-worker.js`.
 
-DOMStack does not register the service worker for you. Your app owns registration timing, update prompts, local-development opt-outs, reset/recovery behavior, route filtering, offline fallback behavior, and runtime cache policy.
+domstack does not register the service worker for you. Your app owns registration timing, update prompts, local-development opt-outs, reset/recovery behavior, route filtering, offline fallback behavior, and runtime cache policy.
 
-The service worker can read DOMStack's build-time browser defines:
+The service worker can read domstack's build-time browser defines:
 
 | Define | Value |
 | --- | --- |
@@ -496,7 +496,7 @@ The service worker can read DOMStack's build-time browser defines:
 
 ### Configure the manifest in a settings module
 
-Add one `domstack-manifest.settings.*` module anywhere under `src`, using the same supported module extensions as other DOMStack settings files. The settings module enables the manifest pipeline and is the primary place to select application vars, define root policy, filter entries, and register build hooks.
+Add one `domstack-manifest.settings.*` module anywhere under `src`, using the same supported module extensions as other domstack settings files. The settings module enables the manifest pipeline and is the primary place to select application vars, define root policy, filter entries, and register build hooks.
 
 Use `manifestVars` to expose selected page, layout, global, or default vars on manifest entries. Use `policy` for values shared by the whole application. Use `includeEntry(entry)` and `exclude` to filter final public output entries.
 
@@ -580,7 +580,7 @@ domstack --serve --domstackManifest
 
 The built-in manifest file is never included in its own `entries`.
 Site service workers are also omitted from manifest entries.
-This lets DOMStack inject the finalized `manifest.version` into `/service-worker.js` without making the manifest hash depend on the service-worker hash.
+This lets domstack inject the finalized `manifest.version` into `/service-worker.js` without making the manifest hash depend on the service-worker hash.
 
 ---
 
@@ -598,9 +598,9 @@ This lets DOMStack inject the finalized `manifest.version` into `/service-worker
 - [ ] If you use `.jsx` or `.tsx` browser clients, add an `esbuild.settings` file that configures your JSX runtime.
 - [ ] If you use `domstack --target` or `domstack -t`, move that target list to `esbuild.settings.*`.
 - [ ] Review browser imports of images, icons, and fonts against v12's default esbuild loaders.
-- [ ] Merge `settings.loader` when adding custom esbuild loaders unless you intentionally want to discard DOMStack's defaults.
+- [ ] Merge `settings.loader` when adding custom esbuild loaders unless you intentionally want to discard domstack's defaults.
 - [ ] If you use Preact browser clients, keep `preact` in your project dependencies.
-- [ ] If you directly consume mine.css or ejected DOMStack's defaults, read the mine.css v11 migration guide.
+- [ ] If you directly consume mine.css or ejected domstack's defaults, read the mine.css v11 migration guide.
 - [ ] In direct or ejected stylesheets, replace `@import 'mine.css/dist/mine.css'` with `@import 'mine.css'` and keep optional sidecars explicit.
 - [ ] In direct or ejected clients, remove `toggleTheme()`, theme-switcher imports, persisted theme state, theme controls, and light/dark mode classes.
 - [ ] Add `<meta name="color-scheme" content="light dark">` to custom root layouts that use mine.css and use `prefers-color-scheme` for dark styles.
@@ -614,4 +614,4 @@ This lets DOMStack inject the finalized `manifest.version` into `/service-worker
 - [ ] If you use GitHub alert blocks, import alert styles or provide equivalent site styles.
 - [ ] Treat `PageData.vars` as read-only and use the new Markdown and rendering helpers when processing page collections.
 - [ ] If adopting `*.pages.ts`, verify output names, declared data dependencies, and the lack of page-local assets.
-- [ ] If adopting the manifest preview, pin an exact DOMStack prerelease and test service-worker lifecycle behavior with `--serve`.
+- [ ] If adopting the manifest preview, pin an exact domstack prerelease and test service-worker lifecycle behavior with `--serve`.

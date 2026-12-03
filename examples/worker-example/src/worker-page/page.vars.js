@@ -6,6 +6,6 @@
  */
 export default {
   title: 'Web Worker Example',
-  description: 'Learn how to use web workers in DOMStack for background processing',
+  description: 'Learn how to use web workers in domstack for background processing',
   layout: 'root'
 }

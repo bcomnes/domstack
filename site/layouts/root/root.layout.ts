@@ -34,7 +34,7 @@ const rootLayout: LayoutFunction<RootVars, string | HtmlResult, string> = ({ chi
   // Neocities redirects flat HTML page URLs to their extensionless counterparts.
   const pageUrl = vars.siteUrl ? new URL(assetUrl(page.url.replace(/\.html$/, '')), vars.siteUrl).href : undefined
   const title = vars.title ? `${vars.title} | domstack` : 'domstack'
-  const description = vars.description || 'DOMStack builds static websites and multi-page apps from HTML, Markdown, CSS, and JavaScript.'
+  const description = vars.description || 'domstack builds static websites and multi-page apps from HTML, Markdown, CSS, and JavaScript.'
   const editSource = page.generated?.pagesFile.pagesFile.relname ?? page.pageFile?.relname ?? 'README.md'
 
   const menuToggle = html`
@@ -57,7 +57,7 @@ const rootLayout: LayoutFunction<RootVars, string | HtmlResult, string> = ({ chi
         <link rel="icon" type="image/png" sizes="32x32" href="${assetUrl('/site/icons/favicon-light.png')}" media="(prefers-color-scheme: light)" />
         <link rel="icon" type="image/png" sizes="32x32" href="${assetUrl('/site/icons/favicon-dark.png')}" media="(prefers-color-scheme: dark)" />
         ${[152, 167, 180].map(size => html`<link rel="apple-touch-icon" sizes="${size}x${size}" href="${assetUrl(`/site/icons/apple-touch-icon-${size}.png`)}" />`)}
-        <meta property="og:site_name" content="DOMStack" />
+        <meta property="og:site_name" content="domstack" />
         <meta property="og:title" content="${title}" />
         <meta property="og:type" content="${vars.layout === 'blog' ? 'article' : 'website'}" />
         <meta property="og:description" content="${description}" />
@@ -73,8 +73,8 @@ const rootLayout: LayoutFunction<RootVars, string | HtmlResult, string> = ({ chi
           <meta name="twitter:card" content="summary_large_image" />
         `
 : null}
-        <link rel="alternate" type="application/feed+json" title="DOMStack Blog — JSON Feed" href="${assetUrl('/feed.json')}" />
-        <link rel="alternate" type="application/atom+xml" title="DOMStack Blog — Atom Feed" href="${assetUrl('/feed.xml')}" />
+        <link rel="alternate" type="application/feed+json" title="domstack Blog — JSON Feed" href="${assetUrl('/feed.json')}" />
+        <link rel="alternate" type="application/atom+xml" title="domstack Blog — Atom Feed" href="${assetUrl('/feed.xml')}" />
         ${vars.ahrefsAnalyticsKey ? html`<script src="https://analytics.ahrefs.com/analytics.js" data-key="${vars.ahrefsAnalyticsKey}" async></script>` : null}
         ${styles?.map(style => html`<link rel="stylesheet" href="${assetUrl(style)}" />`)}
         ${scripts?.map(script => html`<script type="module" src="${assetUrl(script)}"></script>`)}

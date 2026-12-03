@@ -6,7 +6,7 @@ handlebars: false
 
 # Recipes
 
-These recipes combine DOMStack features to solve common site-building tasks.
+These recipes combine domstack features to solve common site-building tasks.
 Use them as starting points for nested layouts, feeds, archive pages, and redirects.
 
 - [Compose nested layouts](./nested-layouts/) with `parentLayout` declarations, focused data subscriptions, and inherited assets.

@@ -3,7 +3,7 @@
  *
  * Custom Markdown-it Configuration
  *
- * This file demonstrates how to extend DOMStack's markdown rendering
+ * This file demonstrates how to extend domstack's markdown rendering
  * capabilities by customizing the markdown-it instance.
  *
  * Key features demonstrated:

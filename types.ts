@@ -87,7 +87,7 @@ export type TestBuildResult = {
 
 /**
  * Compile-time registry for layouts known to an application's TypeScript
- * program. Layout modules opt in through module augmentation; DOMStack does not
+ * program. Layout modules opt in through module augmentation; domstack does not
  * create or read this registry at runtime.
  *
  * Each property key is a layout's runtime name, with an entry describing its exports:
@@ -183,7 +183,7 @@ export type LayoutPageOutput<Name extends string> =
     : never
 
 /**
- * Awaited result of the outermost layout. This is distinct from DOMStack's final
+ * Awaited result of the outermost layout. This is distinct from domstack's final
  * serialized HTML string.
  */
 export type LayoutResult<Name extends string> =

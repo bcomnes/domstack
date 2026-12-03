@@ -1,6 +1,6 @@
-# Basic DOMStack Example with TypeScript
+# Basic domstack Example with TypeScript
 
-This example demonstrates a fundamental website built with DOMStack using TypeScript, showcasing core features without advanced customization.
+This example demonstrates a fundamental website built with domstack using TypeScript, showcasing core features without advanced customization.
 
 ## Overview
 
@@ -69,7 +69,7 @@ src/
 - **HTML pages** - Direct HTML control for complex layouts
 
 ### Layouts
-The example demonstrates DOMStack's layout system with nested layouts that wrap page content, fully typed with TypeScript interfaces.
+The example demonstrates domstack's layout system with nested layouts that wrap page content, fully typed with TypeScript interfaces.
 
 ### Inferred layout contracts
 
@@ -110,7 +110,7 @@ The two pages render their inferred variables so the type-level composition can 
 | `theme` | `'dark'` | `'light'` | `'dark'` | `'light'` | `'light'` |
 | `locale` | `'en'` | — | — | — | `'en'` |
 | `navigation` | Array of `{ label, href }` | — | — | — | Typed navigation entries |
-| `footer` | — | `{ label: 'Built with DOMStack', showYear: false }` | — | — | Inherited typed object |
+| `footer` | — | `{ label: 'Built with domstack', showYear: false }` | — | — | Inherited typed object |
 | `readingMinutes` | — | — | `4` | — | `number`, value `4` |
 | `badge` | — | — | `{ label: 'Guide', tone: 'info' }` | `{ label: 'Hands-on example', tone: 'tip' }` | Page object, with tone `'tip'` |
 | `topics` | — | — | — | String array | Page-only `string[]` |
@@ -188,10 +188,10 @@ Both global and page-specific CSS is demonstrated, showing how to scope styles a
 
 ## Learn More
 
-This is one of several examples in the DOMStack repository. For more advanced features, check out the other examples like:
+This is one of several examples in the domstack repository. For more advanced features, check out the other examples like:
 - css-modules
 - fragtml
 - tailwind
 - and more...
 
-For complete documentation, visit the [DOMStack GitHub repository](https://github.com/bcomnes/domstack).
+For complete documentation, visit the [domstack GitHub repository](https://github.com/bcomnes/domstack).

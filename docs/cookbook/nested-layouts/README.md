@@ -11,7 +11,7 @@ handlebars: false
 
 This recipe uses the [explicit `parentLayout` declaration](../../layouts/#declaring-nested-layouts) described in the layout API.
 Pages select their innermost layout with `vars.layout`.
-A layout can export a static `parentLayout` name to let DOMStack wrap it in another layout.
+A layout can export a static `parentLayout` name to let domstack wrap it in another layout.
 
 ```typescript
 // article.layout.ts
@@ -35,7 +35,7 @@ export const vars = { layout: 'article', title: 'A post' }
 export default () => '<p>Hello from the post.</p>'
 ```
 
-DOMStack renders `root(article(page()))`.
+domstack renders `root(article(page()))`.
 A root layout omits `parentLayout`; child layouts can name any discovered layout, including the bundled `root`.
 Names are the same filename-derived names used by `vars.layout`, not import paths.
 Missing parents, invalid parent exports, and cycles fail the build with the offending layout or chain.
@@ -86,7 +86,7 @@ Only put a subscription in a shared root when every descendant genuinely uses th
 
 ## Nested layout client bundles and styles
 
-DOMStack includes each ancestor's own style and client entry automatically.
+domstack includes each ancestor's own style and client entry automatically.
 The order is defaults → globals → outer layouts → inner layouts → page assets.
 For example, a post using `article` receives `root.layout.css` before `article.layout.css`.
 Do not also import the parent's layout CSS or client from the child: doing both duplicates its contents or execution.

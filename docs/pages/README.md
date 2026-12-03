@@ -7,7 +7,7 @@ handlebars: false
 # Pages
 
 A page combines source content with a layout, variables, and optional browser assets.
-This guide explains how to arrange those files and how DOMStack turns them into HTML at matching URLs.
+This guide explains how to arrange those files and how domstack turns them into HTML at matching URLs.
 
 ## Table of Contents
 
@@ -30,7 +30,7 @@ Variables are available in all pages.
 `ts` pages receive variables as part of the argument passed to them.
 See the [Variables](../../docs/pages/#variables) section for more info.
 
-DOMStack prepares each page's renderer once per build.
+domstack prepares each page's renderer once per build.
 HTML and Markdown source content is captured when the page initializes; repeated renders reuse that content but still receive the current render inputs.
 Watch rebuilds prepare fresh renderers, so an edit observed during a build is picked up by a subsequent build.
 The `readMarkdownContent()` helper remains a fresh read of the source file rather than a read of the prepared content.
@@ -150,7 +150,7 @@ export default page
 ```
 
 It is recommended to use some level of template processing over raw string templates so that HTML is well-formed and variable values are properly escaped.
-DOMStack's default layout uses [`fragtml`][fragtml], a safe-by-default HTML tagged template library.
+domstack's default layout uses [`fragtml`][fragtml], a safe-by-default HTML tagged template library.
 Here is a more realistic TypeScript example that uses `fragtml` and an explicit global-data subscription.
 
 
@@ -250,7 +250,7 @@ See [Supported file types](../../docs/typescript/#supported-file-types) for all 
 > `.tsx` and `.jsx` are supported only in client bundles.
 JSX syntax is unavailable in page files, layouts, templates, settings, and anything else that runs in the Node.js context.
 
-DOMStack does not include a JSX runtime by default.
+domstack does not include a JSX runtime by default.
 Install the runtime you want and configure it with `esbuild.settings`.
 [Preact][preact] is the recommended JSX runtime for DomStack because it is small, browser-focused, and works well with page-scoped client bundles.
 See the [preact-isomorphic](https://github.com/bcomnes/domstack/tree/master/examples/preact-isomorphic/) and [react](https://github.com/bcomnes/domstack/tree/master/examples/react/) examples for complete projects.
@@ -365,12 +365,12 @@ Draft pages let you work on pages before they are ready and easily omit them fro
 ## Variables
 
 Variables combine site-wide defaults with layout and page overrides.
-The precedence is page/frontmatter vars, page variable files, inner-to-outer layout vars, global vars, then DOMStack defaults.
+The precedence is page/frontmatter vars, page variable files, inner-to-outer layout vars, global vars, then domstack defaults.
 See [Settings](../settings/#global.vars.ts) for global defaults and [Layouts](../layouts/#layout-variables) for layout defaults.
 
 ### Variable providers
 
-DOMStack accepts variable providers anywhere variables can be supplied.
+domstack accepts variable providers anywhere variables can be supplied.
 A variable provider is an object or a sync/async function that returns an object.
 
 Object provider:

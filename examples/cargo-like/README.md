@@ -1,7 +1,7 @@
 # Cargo / Like
 
-A Cargo Collective-inspired DOMStack website exploring immersive typography, imagery, and interaction.
-DOMStack's low-overhead abstractions make it an ideal tool for implementing complex, highly designed websites: layouts, content composition, and asset bundling provide structure without getting between you and HTML, CSS, or browser APIs.
+A Cargo Collective-inspired domstack website exploring immersive typography, imagery, and interaction.
+domstack's low-overhead abstractions make it an ideal tool for implementing complex, highly designed websites: layouts, content composition, and asset bundling provide structure without getting between you and HTML, CSS, or browser APIs.
 
 Eight chapters form one continuous scrolling page: Opening, Motion, Interval, Study, Composition, Collection, Contact, and Colophon.
 Oversized typography and interactive compositions scroll over pinned architectural images and video.
@@ -10,7 +10,7 @@ Assets are local, scrolling uses native anchors, and essential content remains r
 
 ## Run
 
-From the DOMStack repository root:
+From the domstack repository root:
 
 ```sh
 git lfs install --local
@@ -19,7 +19,7 @@ npm install
 npm --workspace @domstack/cargo-like-example run dev
 ```
 
-The example uses the local DOMStack workspace.
+The example uses the local domstack workspace.
 Use `npm run example:cargo-like` to build, or the example's `typecheck` and `test` scripts to validate it.
 Browser tests require Playwright Chromium (`npx playwright install chromium`).
 The build script cleans `public/` inside the example before building, so previously generated standalone slide pages cannot remain in the output.
@@ -37,7 +37,7 @@ When upgrading an existing deployment, manually remove the old `/slides/<slug>/i
 ## How slides work
 
 Each `src/slides/<slug>/page.compose.md` contains metadata and a Markdown/HTML composition.
-The `.compose` filename marks it as a [composition page](../../docs/advanced/composition-pages/), so DOMStack exposes `page.pageInfo.compose === true` without publishing standalone HTML.
+The `.compose` filename marks it as a [composition page](../../docs/advanced/composition-pages/), so domstack exposes `page.pageInfo.compose === true` without publishing standalone HTML.
 The homepage embeds its inner content at `/#<id>`, and all chapter navigation points to these anchors.
 Assets remain available under `/slides/<slug>/`.
 

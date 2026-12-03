@@ -18,7 +18,7 @@ For output definitions, see [Generation](../generation/); for ordinary configura
 
 The `global.data.ts` file is an optional file that can live anywhere in your `src` tree.
 The first one found wins and duplicates warn.
-Its callback runs **once each time DOMStack builds pages**, after [source-backed pages](../pages/#page-files) are initialized and before generated-page factories run.
+Its callback runs **once each time domstack builds pages**, after [source-backed pages](../pages/#page-files) are initialized and before generated-page factories run.
 
 > [!NOTE]
 > `global.data.js` works too.
@@ -132,7 +132,7 @@ export default function archiveTemplate ({ data }) {
 `dataDeps` is build metadata and is removed from the resolved `vars` object.
 The page receives the union of its own frontmatter, page-vars, and builder declarations.
 Each layout receives only its own `vars.dataDeps`, not its parent's or the page's data.
-For output invalidation, DOMStack unions the page's declarations with those of every layout in its resolved `parentLayout` chain.
+For output invalidation, domstack unions the page's declarations with those of every layout in its resolved `parentLayout` chain.
 Children do not repeat ancestor declarations, and a parent's subscriptions cannot be cleared by a child's empty declaration.
 When one layout calls another layout function directly, the composing layout must declare every global-data key the composed rendering needs.
 
@@ -144,7 +144,7 @@ When one layout calls another layout function directly, the composing layout mus
 - Gives pages, layouts, templates, and page factories only their declared top-level keys through `data`.
 - Keeps global data separate from ordinary `vars`, so derived values cannot silently collide with page or layout configuration.
 - Runs inside the worker process (same as all other dynamic imports) to avoid ESM caching issues.
-- During targeted watch rebuilds, DOMStack compares each top-level returned value with the previous build and also rebuilds consumers subscribed to values that changed.
+- During targeted watch rebuilds, domstack compares each top-level returned value with the previous build and also rebuilds consumers subscribed to values that changed.
 - Editing `global.data.*` or its watched imports recomputes the shared data.
 - Values composed of JSON-safe primitives, arrays, and plain objects get stable fingerprints; opaque values such as functions, class instances, maps, sets, or cycles conservatively invalidate their subscribers on every page build.
 - A declaration naming a missing key fails the build, and access to an existing but undeclared key throws a focused error.

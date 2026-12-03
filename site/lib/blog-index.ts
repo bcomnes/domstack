@@ -60,7 +60,7 @@ export function blogIndex (posts: readonly BlogSummary[], archives: readonly Pic
         ${feeds}
       </div>
       <p class="blog-index-description">
-        ${year ? `Posts from the ${year} archive.` : 'Notes on building static websites with DOMStack.'}
+        ${year ? `Posts from the ${year} archive.` : 'Notes on building static websites with domstack.'}
       </p>
       ${archiveNavigation}
     </header>

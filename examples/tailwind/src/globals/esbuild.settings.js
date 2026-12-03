@@ -1,7 +1,7 @@
 /**
  * @import { BuildOptions } from 'esbuild'
  *
- * Tailwind CSS Integration for DOMStack
+ * Tailwind CSS Integration for domstack
  *
  * This file configures ESBuild to process Tailwind CSS in your project.
  * It enables utility-first CSS classes that can be used directly in your HTML and components.

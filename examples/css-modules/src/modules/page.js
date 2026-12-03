@@ -8,7 +8,7 @@ export default () => {
 
         <section>
           <h2>Module-Scoped CSS</h2>
-          <p>This example demonstrates how CSS Modules work in DOMStack.</p>
+          <p>This example demonstrates how CSS Modules work in domstack.</p>
 
           <div>
             <p>This div uses the <code>outerShell</code> class from app.module.css</p>
@@ -41,5 +41,5 @@ import styles from './app.module.css'
 
 export const vars = {
   title: 'CSS Modules Example',
-  description: 'Learn how to use CSS Modules for component-scoped styling in DOMStack'
+  description: 'Learn how to use CSS Modules for component-scoped styling in domstack'
 }

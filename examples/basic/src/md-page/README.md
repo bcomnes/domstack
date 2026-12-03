@@ -26,7 +26,7 @@ Each markdown page can utilize the following page-scoped files:
 
 ## Asset Management
 
-DOMStack copies all assets from the `src` directory to the output folder with a 1:1 mapping. This approach encourages:
+domstack copies all assets from the `src` directory to the output folder with a 1:1 mapping. This approach encourages:
 
 - **Co-location of assets** - Keep images near the documents that use them
 - **Logical organization** - Avoid a single overcrowded global assets folder

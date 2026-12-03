@@ -1,7 +1,7 @@
 /**
  * ESBuild Settings Override
  *
- * This file demonstrates how to customize the ESBuild configuration in DOMStack.
+ * This file demonstrates how to customize the ESBuild configuration in domstack.
  * It allows Node.js built-in modules to be used in browser-side JavaScript by
  * applying polyfills through the esbuild-plugin-polyfill-node plugin.
  *

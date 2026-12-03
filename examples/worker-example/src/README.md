@@ -1,30 +1,30 @@
-# DOMStack Web Workers Example
+# domstack Web Workers Example
 
-This example demonstrates how to use web workers in a DOMStack project.
+This example demonstrates how to use web workers in a domstack project.
 
 ## Features
 
 - **Counter Worker**: A dedicated worker that maintains state and responds to messages
 - **Shared Counter Worker**: A shared worker that synchronizes state across same-origin tabs
 - **Fibonacci Worker**: A dedicated worker that performs computationally intensive operations
-- **Integration with DOMStack**: Shows how workers are bundled and made available to pages
+- **Integration with domstack**: Shows how workers are bundled and made available to pages
 
 ## [Worker Page Example](/worker-page/)
 
 Visit the [Worker Example page](/worker-page/) to see the web workers in action.
 The page demonstrates:
 
-1. How to create and structure dedicated and shared workers in DOMStack
+1. How to create and structure dedicated and shared workers in domstack
 2. How to communicate with dedicated workers using messages
 3. How to communicate with shared workers using `MessagePort`
 4. How a shared worker synchronizes state across tabs
 
 ## How It Works
 
-DOMStack supports web workers through a special naming convention:
+domstack supports web workers through a special naming convention:
 
 - Create files with the pattern `{name}.worker.js` in your page directories
-- DOMStack generates a `workers.json` file with worker filename mappings during build
+- domstack generates a `workers.json` file with worker filename mappings during build
 - Use this metadata to initialize workers in your client.js files
 
 For example, with a file structure like:
@@ -38,7 +38,7 @@ page-directory/
   └── shared-counter.worker.ts
 ```
 
-After building, DOMStack generates:
+After building, domstack generates:
 
 ```
 page-directory/

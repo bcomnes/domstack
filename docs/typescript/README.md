@@ -15,16 +15,16 @@ Node.js strips types from server-side modules, esbuild handles browser bundles, 
 
 ## Runtime requirements
 
-- Use Node.js 22.22+ within the 22.x release line, or Node.js 24 and newer, as required by DOMStack v12.
+- Use Node.js 22.22+ within the 22.x release line, or Node.js 24 and newer, as required by domstack v12.
   These versions enable type stripping by default; no `NODE_OPTIONS` flag is needed.
 - Seamlessly mix `.ts`, `.mts`, `.cts` files alongside `.js`, `.mjs`, `.cjs`.
 - No explicit compilation step needed—Node.js handles type stripping at runtime.
 - Fully compatible with existing `domstack` file naming conventions.
-- Anywhere DOMStack loads JS files, it can now load TS files.
+- Anywhere domstack loads JS files, it can now load TS files.
 
 ## Supported file types
 
-Anywhere you can use a `.js`, `.mjs`, or `.cjs` file in DOMStack, you can use the corresponding `.ts`, `.mts`, or `.cts` extension.
+Anywhere you can use a `.js`, `.mjs`, or `.cjs` file in domstack, you can use the corresponding `.ts`, `.mts`, or `.cts` extension.
 
 > [!TIP]
 > Prefer the regular `.ts` and `.js` extensions with [`"type": "module"`](https://nodejs.org/api/packages.html#type) in `package.json`.
@@ -37,7 +37,7 @@ Type stripping provides 0 type checking, so be sure to set up `tsc` and `tsconfi
 ## Recommended `tsconfig.json`
 
 Install [@voxpelli/tsconfig](https://ghub.io/@voxpelli/tsconfig), which enables type checking in `.js` and `.ts` files and configures TypeScript for `--noEmit`.
-Extend its Node.js 22 baseline with DOMStack's type-stripping and client-TSX settings:
+Extend its Node.js 22 baseline with domstack's type-stripping and client-TSX settings:
 
 ```jsonc
 // tsconfig.json
@@ -60,7 +60,7 @@ Extend its Node.js 22 baseline with DOMStack's type-stripping and client-TSX set
 }
 ```
 
-## Using TypeScript with DOMStack types
+## Using TypeScript with domstack types
 
 You can use `domstack`'s built-in types to strongly type your layout, page, and template functions.
 Runtime values are imported from `@domstack/static`; types are imported from the dedicated `@domstack/static/types.js` entry.

@@ -269,7 +269,7 @@ const initialTasks: Task[] = [
   },
   {
     id: 'task-2',
-    title: 'Build isomorphic app with DOMStack',
+    title: 'Build isomorphic app with domstack',
     completed: false,
     priority: 'medium',
     createdAt: new Date()
@@ -374,7 +374,7 @@ const TaskManager = () => {
     <div class="task-manager">
       <header class="app-header">
         <h1>Isomorphic Task Manager</h1>
-        <p>Demonstrating TypeScript with DOMStack</p>
+        <p>Demonstrating TypeScript with domstack</p>
       </header>
 
       <${TaskForm} onAddTask=${handleAddTask} />

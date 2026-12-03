@@ -1,4 +1,4 @@
-/* A custom root layout opts into DOMStack's shared base styles explicitly. */
+/* A custom root layout opts into domstack's shared base styles explicitly. */
 @import '../../lib/defaults/default.style.css';
 @import 'markdown-it-github-alerts/styles/github-base.css' layer(domstack.global);
 @import 'markdown-it-github-alerts/styles/github-colors-light.css' layer(domstack.global);

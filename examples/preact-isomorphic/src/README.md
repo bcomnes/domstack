@@ -1,6 +1,6 @@
 # Preact Isomorphic Rendering Example
 
-This example demonstrates how to implement isomorphic rendering with Preact in DOMStack. Isomorphic rendering means the same components can be rendered on both the server and client, providing benefits of server-side rendering (SSR) with client-side interactivity.
+This example demonstrates how to implement isomorphic rendering with Preact in domstack. Isomorphic rendering means the same components can be rendered on both the server and client, providing benefits of server-side rendering (SSR) with client-side interactivity.
 
 ## What is Isomorphic Rendering?
 

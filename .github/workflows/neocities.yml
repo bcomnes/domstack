@@ -1,4 +1,4 @@
-name: Deploy DOMStack website to Neocities
+name: Deploy domstack website to Neocities
 
 on:
   push:

@@ -37,6 +37,6 @@ Only public data is stored. These files are intended to be checked in; do not ad
 
 Resolved author URLs prefer the imported website and fall back to the GitHub profile. Avatar URLs are local `/site/authors/<username>/<filename>` paths so builds do not contact GitHub.
 
-The registry reads metadata through `fs`, so DOMStack does not automatically invalidate pages when registry files change. Restart the watch process after importing authors or manually editing metadata, or run a fresh build.
+The registry reads metadata through `fs`, so domstack does not automatically invalidate pages when registry files change. Restart the watch process after importing authors or manually editing metadata, or run a fresh build.
 
 Refreshes replace an entire author directory through a staged directory and rollback backup on the same filesystem. A per-author lock prevents concurrent imports. Inspect a stale `.username.lock/previous` backup before removing it manually.

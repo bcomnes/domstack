@@ -1,6 +1,6 @@
 # Example-site acceptance tests
 
-Each case is a checked-in DOMStack site paired with a test that builds it through the public API and checks the resulting files, HTML, reports, or expected build errors.
+Each case is a checked-in domstack site paired with a test that builds it through the public API and checks the resulting files, HTML, reports, or expected build errors.
 The source tree should be understandable as a site without reading JavaScript strings inside its test.
 Most cases keep their site in `src/`; `nested-dest/` deliberately uses the case directory itself to exercise a destination nested inside the source.
 

@@ -1,6 +1,6 @@
-# Tailwind CSS in DOMStack
+# Tailwind CSS in domstack
 
-This example demonstrates how to integrate Tailwind CSS with DOMStack, providing a powerful utility-first CSS framework for your websites and applications.
+This example demonstrates how to integrate Tailwind CSS with domstack, providing a powerful utility-first CSS framework for your websites and applications.
 
 ## What is Tailwind CSS?
 
@@ -37,4 +37,4 @@ Explore the [Isomorphic Component Rendering](./isomorphic/) example to see Tailw
 ## Learn More
 
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
-- [DOMStack Documentation](https://github.com/bcomnes/domstack)
+- [domstack Documentation](https://github.com/bcomnes/domstack)

@@ -6,13 +6,13 @@ title: Default Layout Example
 
 ## Overview
 
-DOMStack ships with a built-in default layout that automatically activates when you don't include a `root.layout.js` file in your project's `src` directory. This example intentionally omits any custom layout files to demonstrate this fallback functionality.
+domstack ships with a built-in default layout that automatically activates when you don't include a `root.layout.js` file in your project's `src` directory. This example intentionally omits any custom layout files to demonstrate this fallback functionality.
 
 ## How It Works
 
 When no custom layout is provided:
 
-1. DOMStack detects the absence of a `root.layout.js` file
+1. domstack detects the absence of a `root.layout.js` file
 2. The build process shows a warning: `Missing a root layout file. Using default layout file.`
 3. The system automatically applies the built-in default layout
 4. Your content is properly rendered within this default HTML structure
@@ -80,7 +80,7 @@ While the default layout is convenient for getting started, you should create cu
 - Advanced layout structures
 - Special metadata or analytics integrations
 
-For custom layouts, check the other examples in the DOMStack repository, particularly the `basic` example.
+For custom layouts, check the other examples in the domstack repository, particularly the `basic` example.
 
 ## Ejecting from the Default Layout
 
@@ -98,4 +98,4 @@ This command will:
 
 After ejecting, you can edit the generated `root.layout.js` file like any other custom layout. This gives you a solid foundation to build upon rather than starting from scratch.
 
-> **Note:** Once you eject, DOMStack will use your custom layout file instead of the built-in default. If you want to revert to the original default layout, you'll need to delete your custom `root.layout.js` file.
+> **Note:** Once you eject, domstack will use your custom layout file instead of the built-in default. If you want to revert to the original default layout, you'll need to delete your custom `root.layout.js` file.

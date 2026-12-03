@@ -9,7 +9,7 @@ handlebars: false
 Use `domstack` (or its shorter alias, `dom`) to build a site, watch for changes, or preview production output.
 Use `domstack eject` to extract the bundled defaults for customization.
 
-DOMStack runs on [Node.js](https://nodejs.org).
+domstack runs on [Node.js](https://nodejs.org).
 Install it as a development dependency in your project's `package.json` so everyone working on the site uses the same version.
 
 ## Table of Contents
@@ -52,7 +52,7 @@ domstack build --copy images --copy downloads
 | `--drafts` | Include draft pages with the `.draft.{md,js,ts,html}` page suffix. |
 | `--noEsbuildMeta` | Skip writing the esbuild metafile to disk. |
 | `--no-clean` | Skip emptying the destination before a full build. |
-| `--domstackManifest` | Write the DOMStack manifest to disk. |
+| `--domstackManifest` | Write the domstack manifest to disk. |
 | `--copy <path>` | Copy an additional directory into the destination; repeat for multiple directories. |
 | `--verbose` | Show debug logs, including individual copy operations. |
 | `--replace-watch` | [Stop watching and build once](#stop-watching-and-build-once) (macOS and Linux). |
@@ -85,19 +85,19 @@ Output folders must not be inside one another when builds are running at the sam
 ### Stop watching and build once
 
 On macOS and Linux, use `--replace-watch` when you want to end the watch session and run a fresh build, for example with different build options.
-DOMStack stops only the watcher for the same source and output folders and waits for it to finish writing.
+domstack stops only the watcher for the same source and output folders and waits for it to finish writing.
 
 ```sh
 domstack build --replace-watch --src website --dest public
 ```
 
-If DOMStack can't stop the watcher, it leaves the output folder alone.
+If domstack can't stop the watcher, it leaves the output folder alone.
 If the folder isn't in use, `--replace-watch` runs a normal build.
 
 ## `domstack watch`
 
 Run `domstack watch` while you edit your site.
-Open the site URL printed in your terminal; DOMStack rebuilds on changes and refreshes the browser for you using [`@domstack/sync`][domstack-sync].
+Open the site URL printed in your terminal; domstack rebuilds on changes and refreshes the browser for you using [`@domstack/sync`][domstack-sync].
 Press Ctrl+C in that terminal to stop.
 Use `--no-serve` if you want automatic builds without a preview server.
 
@@ -114,7 +114,7 @@ domstack watch --no-serve
 | `--ignore <patterns>`, `-i <patterns>` | Comma-separated gitignore-style ignore patterns. |
 | `--drafts` | Include draft pages with the `.draft.{md,js,ts,html}` page suffix. |
 | `--noEsbuildMeta` | Skip writing the esbuild metafile to disk. |
-| `--domstackManifest` | Accepted, but has no effect: watch mode does not finalize or write the DOMStack manifest. |
+| `--domstackManifest` | Accepted, but has no effect: watch mode does not finalize or write the domstack manifest. |
 | `--copy <path>` | Copy and watch an additional directory in the destination; repeat for multiple directories. |
 | `--verbose` | Show debug logs, including individual copy operations. |
 | `--no-serve` | Watch and rebuild without starting a server. |
@@ -125,7 +125,7 @@ domstack watch --no-serve
 ### Watch more than one site
 
 Run each watcher in its own terminal and give each site a separate output folder.
-You don't have to pick a different port for each watcher: if the requested port is busy, DOMStack picks a free one and prints the URL to open.
+You don't have to pick a different port for each watcher: if the requested port is busy, domstack picks a free one and prints the URL to open.
 Use [`domstack sessions`](#domstack-sessions) to find those URLs again.
 
 ## `domstack sessions`
@@ -162,7 +162,7 @@ domstack serve --domstackManifest
 | `--ignore <patterns>`, `-i <patterns>` | Comma-separated gitignore-style ignore patterns. |
 | `--drafts` | Include draft pages with the `.draft.{md,js,ts,html}` page suffix. |
 | `--noEsbuildMeta` | Skip writing the esbuild metafile to disk. |
-| `--domstackManifest` | Write the DOMStack manifest to disk. |
+| `--domstackManifest` | Write the domstack manifest to disk. |
 | `--copy <path>` | Copy an additional directory into the destination; repeat for multiple directories. |
 | `--verbose` | Show debug logs, including individual copy operations. |
 | `--port <number>` | Server port, an integer from `1` to `65535` (default: `3000`). |
@@ -174,7 +174,7 @@ Build failures retain their full diagnostics at either verbosity level.
 
 ## `domstack eject`
 
-Extract DOMStack's default layout, global CSS, and client-side JavaScript into your source directory and add their dependencies to `package.json`.
+Extract domstack's default layout, global CSS, and client-side JavaScript into your source directory and add their dependencies to `package.json`.
 This allows you to fully customize these files while maintaining the same functionality.
 
 ```sh
@@ -226,9 +226,9 @@ The CSS preset is independent of the selected language.
 JavaScript remains the default (`--language js`), with `.js` files in module packages and `.mjs` files otherwise.
 Only `ts` and `js` are accepted language values.
 
-DOMStack maintains one canonical TypeScript root layout and generates its JavaScript counterpart at build and release time.
+domstack maintains one canonical TypeScript root layout and generates its JavaScript counterpart at build and release time.
 Both files are published; the runtime loads JavaScript directly without a custom loader, and eject copies the selected language rather than compiling it.
-The TypeScript output uses the public type-only `@domstack/static/types.js` entry instead of DOMStack's private `#types` alias.
+The TypeScript output uses the public type-only `@domstack/static/types.js` entry instead of domstack's private `#types` alias.
 Keep `@domstack/static` installed for those types; no runtime type import or separate TypeScript compilation step is needed.
 The client is currently comment-only, but receives a `.ts` extension when TypeScript is selected.
 
@@ -253,7 +253,7 @@ The settings use `.ts` with `--language ts`, or `.mjs`/`.mts` for packages witho
 The Tailwind integration appends its plugin without dropping other build plugins.
 Eject updates `package.json` but does not install packages or update your lockfile; run your package manager's install command afterward.
 
-It is recommended to eject early in your project so that you can customize the root layout as you see fit, and decouple yourself from potential unwanted changes in the default layout as new versions of DOMStack are released.
+It is recommended to eject early in your project so that you can customize the root layout as you see fit, and decouple yourself from potential unwanted changes in the default layout as new versions of domstack are released.
 
 ## `domstack help`
 

@@ -1,6 +1,6 @@
 # Agent Guidelines
 
-- In Markdown files in the DOMStack repository, write prose with one sentence per source line so git diffs stay focused and readable.
+- In Markdown files in the domstack repository, write prose with one sentence per source line so git diffs stay focused and readable.
 - In GitHub pull request descriptions, issues, comments, and review replies, write each prose paragraph on a single source line, with blank lines between paragraphs, because GitHub renders individual newlines as line breaks.
 - Preserve the line breaks required by Markdown lists, code blocks, tables, and other structured content in both contexts.
 - Never use inline type imports.

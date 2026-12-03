@@ -7,7 +7,7 @@ handlebars: false
 
 # Output manifest
 
-The DOMStack manifest is build metadata for service workers, deployment tools, and other build-time integrations.
+The domstack manifest is build metadata for service workers, deployment tools, and other build-time integrations.
 It is not a [Web App Manifest](../../workers/#registration-and-web-app-manifests).
 A Web App Manifest such as `site.webmanifest` can be generated independently with a [template](../../generation/#templates).
 
@@ -37,29 +37,29 @@ A generated manifest resembles:
 }
 ```
 
-When enabled, DOMStack collects its emitted pages, templates, bundles, workers, copied files, and static assets into a normalized list of public outputs.
+When enabled, domstack collects its emitted pages, templates, bundles, workers, copied files, and static assets into a normalized list of public outputs.
 You can filter that list, expose selected page variables, attach application policy, and consume the finalized result from a hook or programmatic build.
 The finalized manifest can be injected statically into your service worker or emitted as a standalone `domstack-manifest.json` file.
 
 > [!WARNING]
-> The DOMStack manifest pipeline is an unstable preview feature.
+> The domstack manifest pipeline is an unstable preview feature.
 This includes its schema, settings, hooks, policy and entry variables, and `process.env.DOMSTACK_MANIFEST_*` defines.
 Pin `@domstack/static` to an exact version when building against this preview API.
 
 The manifest lifecycle is:
 
 1.
-  DOMStack collects and reconciles emitted outputs.
+  domstack collects and reconciles emitted outputs.
 2.
   Excludes and entry filters run, then selected page variables are attached.
 3.
-  DOMStack finalizes the manifest entries, root policy, and deterministic version.
+  domstack finalizes the manifest entries, root policy, and deterministic version.
 4.
   `manifestBuilt` hooks receive the finalized manifest.
 5.
-  DOMStack bundles the site service worker with any constants defined by the hooks.
+  domstack bundles the site service worker with any constants defined by the hooks.
 6.
-  DOMStack optionally writes `domstack-manifest.json` and returns the manifest from programmatic builds.
+  domstack optionally writes `domstack-manifest.json` and returns the manifest from programmatic builds.
 
 The site service worker is omitted from manifest entries.
 This allows the finalized manifest version to be embedded in `/service-worker.js` without creating a circular content hash.
@@ -228,7 +228,7 @@ Manifest-enabled builds also define:
 Fetch it only when `--domstackManifest`, `domstackManifest: true`, or `{ write: true }` enabled public output.
 
 > [!IMPORTANT]
-> Watch mode still bundles the service worker, but it does not finalize, return, or write the DOMStack manifest.
+> Watch mode still bundles the service worker, but it does not finalize, return, or write the domstack manifest.
 Manifest hooks do not inject production cache policy in watch mode.
 Use a one-shot build or `domstack --serve` to test manifest-driven service-worker behavior.
 
@@ -241,7 +241,7 @@ domstack --serve --port 3001
 
 See the complete examples for production-oriented cache lifecycle behavior:
 
-- [`static-mpa-offline`](https://github.com/bcomnes/domstack/tree/master/examples/static-mpa-offline/) injects DOMStack manifest entries into a custom service worker.
+- [`static-mpa-offline`](https://github.com/bcomnes/domstack/tree/master/examples/static-mpa-offline/) injects domstack manifest entries into a custom service worker.
 - [`static-mpa-workbox-offline`](https://github.com/bcomnes/domstack/tree/master/examples/static-mpa-workbox-offline/) converts the finalized entries into Workbox precaching and routing policy.
 
 ## Programmatic configuration

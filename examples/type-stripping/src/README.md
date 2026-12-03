@@ -1,10 +1,10 @@
-# TypeScript Support in DOMStack
+# TypeScript Support in domstack
 
-This example demonstrates how DOMStack handles TypeScript files by automatically stripping types during the build process, allowing you to use TypeScript without additional configuration.
+This example demonstrates how domstack handles TypeScript files by automatically stripping types during the build process, allowing you to use TypeScript without additional configuration.
 
 ## What is Type Stripping?
 
-Type stripping is the process of removing TypeScript type annotations during compilation to produce standard JavaScript. DOMStack performs this automatically using ESBuild, giving you:
+Type stripping is the process of removing TypeScript type annotations during compilation to produce standard JavaScript. domstack performs this automatically using ESBuild, giving you:
 
 - Full TypeScript type checking during development
 - Clean JavaScript output without runtime type overhead
@@ -28,11 +28,11 @@ This example showcases:
 ## How It Works
 
 1. Write your code using full TypeScript syntax
-2. DOMStack detects `.ts` and `.tsx` file extensions
+2. domstack detects `.ts` and `.tsx` file extensions
 3. ESBuild automatically strips type annotations during bundling
 4. Your pages and components work exactly like JavaScript versions
 
-## Benefits of TypeScript in DOMStack
+## Benefits of TypeScript in domstack
 
 - **Developer Experience**: Get IDE autocompletion and type checking
 - **Error Prevention**: Catch type errors before runtime
@@ -41,10 +41,10 @@ This example showcases:
 
 ## Getting Started with TypeScript
 
-To use TypeScript in your DOMStack project:
+To use TypeScript in your domstack project:
 
 1. Create files with `.ts` or `.tsx` extensions
 2. Write TypeScript code normally
-3. DOMStack will handle the rest automatically
+3. domstack will handle the rest automatically
 
 No additional setup required!

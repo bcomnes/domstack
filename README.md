@@ -4,11 +4,11 @@
 [![Actions Status](https://github.com/bcomnes/domstack/workflows/tests/badge.svg)](https://github.com/bcomnes/domstack/actions)
 [![Coverage Status](https://coveralls.io/repos/github/bcomnes/domstack/badge.svg?branch=master)](https://coveralls.io/github/bcomnes/domstack?branch=master)
 
-DOMStack builds static websites and multi-page apps from [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [Markdown](https://commonmark.org/), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS), and [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
+domstack builds static websites and multi-page apps from [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [Markdown](https://commonmark.org/), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS), and [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
 No special syntax to learn.
 No editor plugins to install.
 No complex configuration files to learn.
-Just create pages in a directory, and DOMStack builds your site.
+Just create pages in a directory, and domstack builds your site.
 It's built around [Node.js](https://nodejs.org/) and [esbuild](https://esbuild.github.io/), with a bunch of features that are there when you need them and stay out of the way when you don't.
 
 [Documentation](docs/) · [Examples](docs/example-projects/) · [v12 migration guide](docs/migrations/v12-migration.md) · [Discord](https://discord.gg/AVTsPRGeR9)
@@ -121,7 +121,7 @@ Use Node.js 22.22+ within the 22.x release line, or Node.js 24 or newer, with np
 
 ### Create a new app
 
-Start a new project with the [DOMStack starter](https://github.com/bcomnes/create-domstack-app#readme):
+Start a new project with the [domstack starter](https://github.com/bcomnes/create-domstack-app#readme):
 
 ```sh
 npm create @domstack/app@latest my-app
@@ -130,7 +130,7 @@ npm run dev
 ```
 
 The starter prompts for TypeScript or JavaScript and optional JSX, Tailwind CSS, and deployment support.
-It installs dependencies and copies DOMStack's default layout, global stylesheet, and client script into `src/` for customization.
+It installs dependencies and copies domstack's default layout, global stylesheet, and client script into `src/` for customization.
 Open the development server's URL and edit `src/page.md` to see changes with live reload.
 
 Stop the development server with Ctrl+C, then build the site into `public/`:
@@ -144,7 +144,7 @@ See the [starter options](https://github.com/bcomnes/create-domstack-app#options
 
 ### Manual setup alternative
 
-To start without the generator, install DOMStack and create a page yourself.
+To start without the generator, install domstack and create a page yourself.
 The v12 prerelease is published under the `beta` npm tag.
 
 In a new project directory:
@@ -160,7 +160,7 @@ Create `src/page.md`:
 ```markdown
 # Hello, web
 
-This page is built with DOMStack.
+This page is built with domstack.
 ```
 
 Build the site:

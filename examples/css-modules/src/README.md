@@ -1,6 +1,6 @@
 # CSS Modules Example
 
-This example demonstrates how to use CSS modules with DOMStack, providing component-scoped styling that avoids global namespace conflicts.
+This example demonstrates how to use CSS modules with domstack, providing component-scoped styling that avoids global namespace conflicts.
 
 CSS module support is provided by esbuild, so for more information on what is and isn't supported read the esbuild CSS module docs:
 

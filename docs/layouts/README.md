@@ -34,8 +34,8 @@ src/layouts/root.layout.ts # this layout is referenced as 'root'
 src/other-layouts/article.layout.ts # this layout is referenced as 'article'
 ```
 
-DOMStack ships a default `root` layout, so defining one in your `src` directory is optional, though recommended.
-Owning your own root layout will make DOMStack updates easier, and give you more control over your site.
+domstack ships a default `root` layout, so defining one in your `src` directory is optional, though recommended.
+Owning your own root layout will make domstack updates easier, and give you more control over your site.
 
 All pages have a `layout` variable that defaults to `root`.
 If you set the `layout` variable to a different name, pages will build with a layout matching the name you set to that variable.
@@ -56,7 +56,7 @@ Filenames determine layout names, but nesting is an explicit module declaration,
 
 ## Layout module exports
 
-DOMStack recognizes these exports from a layout module:
+domstack recognizes these exports from a layout module:
 
 | Export | Required | Contract |
 | --- | --- | --- |
@@ -83,12 +83,12 @@ export default articleLayout
 ```
 
 `parentLayout` is a layout name, not a file path or imported function.
-For example, `'root'` resolves the discovered `root.layout.ts` or `root.layout.js`, wherever it lives under `src`, or DOMStack's bundled root when no custom root exists.
+For example, `'root'` resolves the discovered `root.layout.ts` or `root.layout.js`, wherever it lives under `src`, or domstack's bundled root when no custom root exists.
 Names are matched exactly, using the same filename-derived names as the page's `layout` variable.
 
-Omit `parentLayout` (or export `undefined`) when the layout has no parent; DOMStack does not automatically wrap a selected non-root layout in `root`.
+Omit `parentLayout` (or export `undefined`) when the layout has no parent; domstack does not automatically wrap a selected non-root layout in `root`.
 
-DOMStack renders the page, passes its result to `article`, then passes that result to `root`: `root(article(page()))`.
+domstack renders the page, passes its result to `article`, then passes that result to `root`: `root(article(page()))`.
 Each parent can declare another parent, forming a chain that ends at a layout without `parentLayout`.
 Missing parents and cycles, including a layout naming itself, fail the build.
 
@@ -99,7 +99,7 @@ Layout defaults merge outermost-to-innermost before page overrides, and ancestor
 Watch mode tracks the resolved chain and each layout's static imports for source-backed and generated pages, updating those relationships after successful rebuilds.
 
 Each layout can also declare its own [global-data subscriptions](../data/#data-subscriptions) through `vars.dataDeps`.
-DOMStack passes only those declared keys to that layout's `data` argument; a child does not receive its parent's data or need to repeat its declarations.
+domstack passes only those declared keys to that layout's `data` argument; a child does not receive its parent's data or need to repeat its declarations.
 For rebuilds, the page depends on the union of its own subscriptions and every layout's subscriptions in the declared chain.
 See [Data subscriptions in nested layouts](../cookbook/nested-layouts/#data-subscriptions-in-nested-layouts) for typed declarations and examples.
 
@@ -237,7 +237,7 @@ export default defaultRootLayout
 If your `src` folder doesn't have a root layout in any supported JavaScript or TypeScript extension, `domstack` uses the JavaScript generated from its canonical [`default.root.layout.ts`](https://github.com/bcomnes/domstack/blob/master/lib/defaults/default.root.layout.ts) source.
 Both files ship in the package, but the runtime loads `default.root.layout.js` directly without TypeScript stripping or a custom loader.
 To wrap or reuse the upstream layout, import `@domstack/static/lib/defaults/default.root.layout.js`, not the `.ts` source; Node does not strip TypeScript inside `node_modules`.
-The JavaScript has no runtime imports of DOMStack's private types.
+The JavaScript has no runtime imports of domstack's private types.
 Use [`domstack eject --language ts` or `domstack eject --language js`](../cli/README.md#ejecting-the-defaults) to customize it in your preferred language.
 The default `root` layout includes a special boolean variable called `defaultStyle` that lets you disable a default page style (provided by [mine.css](http://github.com/bcomnes/mine.css)) that it ships with.
 
@@ -261,7 +261,7 @@ While the layout file can live anywhere in `src`, the layout style must live nex
 Layout styles are loaded on all pages that use that layout directly or through a `parentLayout` chain.
 Layout styles are bundled with [`esbuild`][esbuild] and can bundle relative and `npm` css using css `@import` statements.
 
-DOMStack loads stylesheets in this order: optional defaults, global, outermost-to-innermost layouts, then page.
+domstack loads stylesheets in this order: optional defaults, global, outermost-to-innermost layouts, then page.
 Under the normal [CSS cascade](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_cascade/Cascade), later styles take precedence when origin, importance, cascade layer, and specificity are otherwise equal.
 This lets page styles override layout styles, and inner layout styles override outer layout styles.
 See [Global bundles](../global-bundles/#optional-cascade-layers) for optional cascade-layer conventions.
@@ -334,7 +334,7 @@ See [Validating supplied page vars](../advanced/layout-registry/#validating-supp
 
 ## Custom layout renderers
 
-DOMStack's bundled default layout uses [`fragtml`][fragtml] because the default template only needs safe string manipulation.
+domstack's bundled default layout uses [`fragtml`][fragtml] because the default template only needs safe string manipulation.
 You can eject or replace that layout with any Node-compatible renderer that returns an HTML string.
 The previous incumbent for this job was `htm/preact` with [`preact-render-to-string`](https://github.com/preactjs/preact-render-to-string).
 That is still a good fit when your Node-side pages or layouts produce Preact VNodes, or when you want the same component model on the server and in browser bundles.
@@ -401,7 +401,7 @@ export default async function rootLayout ({ children, vars, scripts, styles }) {
 }
 ```
 
-Key differences from `htm/preact` and DOMStack's `fragtml` default:
+Key differences from `htm/preact` and domstack's `fragtml` default:
 
 - **Attribute names are standard HTML.**
 Use `class` and `for` rather than React aliases like `className` and `htmlFor`, which `async-htm-to-string` will output literally with no warning.

@@ -2,7 +2,7 @@
   "name": "@domstack/eject-dependencies",
   "version": "0.0.0",
   "private": true,
-  "description": "Dependency ranges for DOMStack's ejected integrations; not a runtime package.",
+  "description": "Dependency ranges for domstack's ejected integrations; not a runtime package.",
   "dependencies": {
     "preact": "^11.2.0",
     "react": "^19.1.1",

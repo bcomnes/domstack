@@ -1,6 +1,6 @@
 # Markdown-it Settings Example
 
-This example demonstrates how to customize the markdown-it instance used for rendering Markdown content in DOMStack using the `markdown-it.settings.js` file.
+This example demonstrates how to customize the markdown-it instance used for rendering Markdown content in domstack using the `markdown-it.settings.js` file.
 
 ## Features
 
@@ -10,7 +10,7 @@ This example demonstrates how to customize the markdown-it instance used for ren
 
 ## How it Works
 
-DOMStack now supports a `markdown-it.settings.js` file that allows you to customize the markdown-it instance. This file should export a default function that receives the default markdown-it instance and returns a modified or replaced instance.
+domstack now supports a `markdown-it.settings.js` file that allows you to customize the markdown-it instance. This file should export a default function that receives the default markdown-it instance and returns a modified or replaced instance.
 
 ```js
 export default async function markdownItSettingsOverride (md) {
@@ -70,4 +70,4 @@ This content is hidden by default.
 
 ## Further Customization
 
-You can add any markdown-it plugin or customize the rendering of any markdown element by modifying the `markdown-it.settings.js` file. This provides a powerful way to extend the markdown capabilities of your DOMStack site.
+You can add any markdown-it plugin or customize the rendering of any markdown element by modifying the `markdown-it.settings.js` file. This provides a powerful way to extend the markdown capabilities of your domstack site.

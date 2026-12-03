@@ -16,7 +16,7 @@ Local license: Fraunces-OFL.txt
 Project: https://github.com/undercasetype/Fraunces
 
 DS Weiss-Gotisch (regular, unmodified TrueType)
-Copied from the local DOMStack source: site/fonts/ds-weiss-gotisch/DSWeiss-Gotisch.ttf
+Copied from the local domstack source: site/fonts/ds-weiss-gotisch/DSWeiss-Gotisch.ttf
 Accompanying license copied from: site/fonts/ds-weiss-gotisch/1001fonts-ds-weiss-gotisch-eula.txt
 Local license: DSWeiss-Gotisch-LICENSE.txt
 Upstream directory: https://github.com/bcomnes/domstack/tree/master/site/fonts/ds-weiss-gotisch

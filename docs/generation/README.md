@@ -7,12 +7,12 @@ handlebars: false
 # Generation
 
 Create output from code when a source file per page is not the right fit.
-Generated pages use DOMStack's normal page and layout pipeline, while templates write arbitrary files such as feeds, JSON, or text.
+Generated pages use domstack's normal page and layout pipeline, while templates write arbitrary files such as feeds, JSON, or text.
 Both can subscribe to shared values prepared by the [data pipeline](../data/).
 
 | Use | Choose | Result |
 |---|---|---|
-| Archives, tag indexes, or HTML redirects with page variables and layouts | `*.pages.ts` | One or more DOMStack pages |
+| Archives, tag indexes, or HTML redirects with page variables and layouts | `*.pages.ts` | One or more domstack pages |
 | Feeds, sitemaps, JSON, text, or fully controlled output | `*.template.ts` | One or more files, without layout wrapping |
 | An ordinary page with its own source directory and browser assets | [Page files](../pages/#page-files) | A source-backed page |
 | Markdown downloads, JSON metadata, or other extra files owned by a source-backed page | [`pageOutputs`](../advanced/page-outputs/) | Extra files alongside the page's HTML |
@@ -23,8 +23,8 @@ Both can subscribe to shared values prepared by the [data pipeline](../data/).
 
 ## Generated pages
 
-Generated-pages files create one or more DOMStack pages from a central `*.pages.*` module.
-Unlike templates, generated pages use the normal page and layout pipeline: each definition supplies page variables and children, which DOMStack renders through the selected layout.
+Generated-pages files create one or more domstack pages from a central `*.pages.*` module.
+Unlike templates, generated pages use the normal page and layout pipeline: each definition supplies page variables and children, which domstack renders through the selected layout.
 Use generated pages for data-driven output such as blog index pages or HTML redirects derived from frontmatter.
 
 Generated-pages files use the `*.pages.ts` suffix.
@@ -144,7 +144,7 @@ export default async function * archivePages ({ data }) {
 
 #### Streaming and failures
 
-DOMStack consumes generated pages one at a time rather than collecting all definitions before building them.
+domstack consumes generated pages one at a time rather than collecting all definitions before building them.
 For each definition, it validates the definition and output path and initializes the page's variables, layouts, and declared data before requesting the next definition.
 Standalone definitions render and write HTML; definitions with `compose: true` skip automatic page-owned output.
 An async generator resumes after `yield` only once that page has been processed, so it can release resources associated with the completed page before preparing the next one.
@@ -164,7 +164,7 @@ Build results retain output metadata and the owning pages-file path for complete
 In watch mode, failed builds retain both previously owned outputs and any newly written partial outputs without stale-output cleanup.
 A later successful rebuild removes obsolete outputs, including partial pages from repeated failures or an initially failed watch build.
 Removing the factory or changing it to return no pages also cleans up its tracked outputs after a successful rebuild.
-This ownership tracking does not require a public DOMStack manifest and does not remove outputs still owned by sibling factories.
+This ownership tracking does not require a public domstack manifest and does not remove outputs still owned by sibling factories.
 
 ### Generated-pages factory parameters
 

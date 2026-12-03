@@ -9,7 +9,7 @@ handlebars: false
 
 Use `pageOutputs` to publish extra files for a source-backed page, such as a Markdown download or a JSON metadata file alongside its HTML.
 Export this function from a JS/TS page module, the page's directly associated vars companion, or a [layout](../../layouts/#page-outputs).
-DOMStack calls the function during the page build and writes the files it returns.
+domstack calls the function during the page build and writes the files it returns.
 Return output records rather than writing to the destination yourself.
 See [Pages](../../pages/) for core page authoring, including page files, variables, and colocated assets.
 
@@ -54,7 +54,7 @@ export async function* pageOutputs ({ page, vars }) {
 For an HTML page, use the same companion export to return text or JSON rather than calling the Markdown-only `readMarkdownContent()` method.
 JS/TS pages can also use a vars companion.
 Only the directly associated companion provides a page-level hook; global vars and inherited directory vars do not provide hooks.
-If both a JS/TS page module and its companion export `pageOutputs`, DOMStack uses the page module's hook and warns with both provider names.
+If both a JS/TS page module and its companion export `pageOutputs`, domstack uses the page module's hook and warns with both provider names.
 The companion's hook does not run, but applicable layout hooks still run.
 
 ## Hook arguments and results
@@ -92,7 +92,7 @@ Support for generated `*.pages.*` pages is deferred; those pages skip all `pageO
 
 ## Streaming results
 
-DOMStack consumes records sequentially rather than buffering all hook results.
+domstack consumes records sequentially rather than buffering all hook results.
 It validates each record and its destination, then writes the file or retains an unchanged file before requesting the next record.
 An async generator resumes after `yield` only once that file has been processed, so it can release resources before preparing the next one.
 Arrays use the same per-record processing, but the hook must create the array before returning it.
@@ -157,14 +157,14 @@ Writes are not transactional and are not rolled back: other pages and build phas
 Page outputs belong to the source page and appear in page build reports and, when enabled, the build manifest with kind `page-output`.
 Ownership tracking and cleanup also work when public build-manifest generation is disabled.
 A failed build retains previously tracked files and tracks any files successfully written or retained unchanged before the failure; it does not clean up the page's old outputs.
-After a successful rebuild, DOMStack removes previously owned files no longer returned, including renamed outputs, files from removed hooks, and partial outputs retained from failed attempts.
+After a successful rebuild, domstack removes previously owned files no longer returned, including renamed outputs, files from removed hooks, and partial outputs retained from failed attempts.
 Files written before a failure are tracked even when the initial watch build fails, so recovery, hook removal, or source deletion can clean them up.
 Source deletion, source rename, or draft exclusion also removes the page's old outputs.
 Adding, editing, removing, or renaming a companion updates the owning page's hook and output set.
 
 Hooks rerun when the owning page rebuilds, including changes to applicable page or layout data subscriptions.
 A dependency used only by a hook still triggers an HTML rebuild because both outputs rebuild together.
-During watch rebuilds, DOMStack skips rewriting a previously written page output when its content matches and the destination's filesystem metadata has not changed.
+During watch rebuilds, domstack skips rewriting a previously written page output when its content matches and the destination's filesystem metadata has not changed.
 These unchanged files remain owned by the page and keep their modification times.
 Missing files or files with changed metadata are written again.
 On a fresh build, page outputs are written even if identical files already exist.

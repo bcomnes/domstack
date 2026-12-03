@@ -10,7 +10,7 @@ if (readmeLogo) {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'readme-logo-cycle'
-  button.title = 'Show next DOMStack illustration'
+  button.title = 'Show next domstack illustration'
   button.setAttribute('aria-label', button.title)
   readmeLogo.replaceWith(button)
   button.append(readmeLogo)

@@ -9,7 +9,7 @@ docsPageOnly: true
 
 [All migrations](./)
 
-Migrate a `top-bun` project to DOMStack v11 (`@domstack/static`) using this historical guide.
+Migrate a `top-bun` project to domstack v11 (`@domstack/static`) using this historical guide.
 It covers the package rename and the accompanying changes to commands, types, and file conventions.
 For v12, apply the [v12 migration](v12-migration.md) afterward.
 

@@ -79,7 +79,7 @@ TypeScript projects can optionally register layouts through module augmentation.
 Registry helpers require `strictNullChecks: true` in the site's TypeScript configuration (`strict: true` enables it unless explicitly overridden).
 Without it, TypeScript cannot distinguish optional or nullish contracts reliably, so chain-dependent registry helpers consistently resolve to `never`.
 The existing explicit `LayoutFunction`, `PageFunction`, `GeneratedPageDefinition`, and `PagesFunction` APIs remain available without this setting.
-The registry is type-only: it does not replace filesystem discovery, create runtime imports, or change DOMStack's runtime validation.
+The registry is type-only: it does not replace filesystem discovery, create runtime imports, or change domstack's runtime validation.
 Annotate each renderer with the existing explicit `LayoutFunction` API first, then register the actual exports with `typeof` so the renderer does not recursively depend on its own registry entry.
 
 ```ts
@@ -180,7 +180,7 @@ The registry helpers are:
 | `LayoutRequiredVars<Name>` | Required renderer vars not definitely supplied by layout defaults. |
 | `LayoutChainVars<Name, GlobalVars, PageVars>` | Final known vars after global, layout, and page override precedence. |
 | `LayoutPageOutput<Name>` | Children type accepted by the innermost layout. |
-| `LayoutResult<Name>` | Awaited output of the outermost renderer, before DOMStack converts it to the final HTML string. |
+| `LayoutResult<Name>` | Awaited output of the outermost renderer, before domstack converts it to the final HTML string. |
 | `PageForLayout<Name, PageVars, Data, GlobalVars>` | A `PageFunction` with inferred vars and page output. `Data` remains the page's own data contract and never includes layout data. |
 | `PageOutputsForRenderer<Renderer>` | A page-output hook deriving vars and the renderer's own data contract, with a restricted read-only page handle. |
 | `ValidatePageVars<Name, PageVars, GlobalVars>` | The original supplied `PageVars` if actual known sources satisfy every renderer, otherwise `never`. |
@@ -200,7 +200,7 @@ A renderer that requires `vars.dataDeps` is incompatible with that runtime bound
 The helpers await each layout's return type and verify it is accepted by the immediate parent.
 They also reject statically known incompatible vars overrides.
 Unknown names, missing parents, cycles, widened or union parent names, malformed entries, incompatible renderer boundaries, and chains deeper than 32 layouts resolve to `never`.
-DOMStack still performs runtime checks because Markdown frontmatter, dynamic modules, and JavaScript values are not guaranteed by TypeScript.
+domstack still performs runtime checks because Markdown frontmatter, dynamic modules, and JavaScript values are not guaranteed by TypeScript.
 The selected name must be a single string literal; a union of selected names also resolves to `never` rather than accepting a page that only works for one alternative.
 Use the existing `LayoutFunction` and `PageFunction` APIs for unregistered layouts or dynamic/union layout selections.
 Explicit `any` contracts, generic renderers, and overloaded functions can reduce inference precision; prefer concrete `LayoutFunction` annotations for registered renderers.

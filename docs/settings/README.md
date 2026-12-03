@@ -6,12 +6,12 @@ handlebars: false
 
 # Settings
 
-Use settings modules to define site-wide variables and customize DOMStack's JavaScript, CSS, and Markdown build tools.
+Use settings modules to define site-wide variables and customize domstack's JavaScript, CSS, and Markdown build tools.
 These files can live anywhere under `src`; they configure the build and are not emitted as browser assets.
 For shared scripts and styles, see [Global bundles](../global-bundles/).
 
 Only one file may match each global filename pattern.
-When DOMStack discovers a duplicate, it keeps the first file it found, skips the duplicate, and reports a warning.
+When domstack discovers a duplicate, it keeps the first file it found, skips the duplicate, and reports a warning.
 Define each global file once rather than relying on discovery order.
 
 Wherever this page uses `.ts`, you can also use `.js`.
@@ -70,8 +70,8 @@ Important esbuild settings you may want to set here are:
   Setting `define` here conflicts with the [`browser` export](#browser-variable) in `global.vars.ts` and throws an error if both are set.
 
 > [!WARNING]
-> An invalid esbuild override can break DOMStack's browser build.
-Preserve DOMStack's required build options unless you intentionally replace their behavior.
+> An invalid esbuild override can break domstack's browser build.
+Preserve domstack's required build options unless you intentionally replace their behavior.
 
 Here is an example of using this file to polyfill Node.js built-ins in the browser bundle:
 
@@ -90,7 +90,7 @@ export default esbuildSettingsOverride
 
 ### Default build behavior
 
-DOMStack passes its complete default `BuildOptions` into this function.
+domstack passes its complete default `BuildOptions` into this function.
 The default browser build:
 
 - Bundles ESM with code splitting enabled
@@ -112,15 +112,15 @@ Default asset loaders are:
 Use the `file` loader when large images should remain separate files.
 
 The function's return value becomes the effective esbuild configuration.
-Preserve DOMStack's build wiring, including `entryPoints`, `outdir`, and `outbase`, unless you intentionally replace that behavior.
+Preserve domstack's build wiring, including `entryPoints`, `outdir`, and `outbase`, unless you intentionally replace that behavior.
 Spread nested options such as `loader` when adding entries because replacing the object discards its existing defaults.
-DOMStack preserves its reserved `define` values after the override runs.
+domstack preserves its reserved `define` values after the override runs.
 
 These options also form the basis of the [service-worker](../workers/#service-workers) build.
-DOMStack replaces the service-worker entry point and filename and disables code splitting, while options such as plugins, loaders, `target`, and JSX configuration carry over.
+domstack replaces the service-worker entry point and filename and disables code splitting, while options such as plugins, loaders, `target`, and JSX configuration carry over.
 
 You can return a shallow copy that modifies the defaults when you only need a small change.
-For example, this keeps DOMStack's default asset loaders and adds a custom loader for `.wasm` files:
+For example, this keeps domstack's default asset loaders and adds a custom loader for `.wasm` files:
 
 ```typescript
 import type { BuildOptions } from '@domstack/static/types.js'
@@ -138,7 +138,7 @@ const esbuildSettingsOverride = async (esbuildSettings: BuildOptions): Promise<B
 export default esbuildSettingsOverride
 ```
 
-If you want full control, reset DOMStack's convenience defaults back to esbuild's defaults while preserving the required DOMStack build wiring (`entryPoints`, `outdir`, `outbase`, etc.).
+If you want full control, reset domstack's convenience defaults back to esbuild's defaults while preserving the required domstack build wiring (`entryPoints`, `outdir`, `outbase`, etc.).
 From there, define only the settings you want:
 
 ```typescript
@@ -216,7 +216,7 @@ const markdownItSettingsOverride = async (md: MarkdownIt) => {
 export default markdownItSettingsOverride
 ```
 
-By default, DOMStack ships with the following markdown-it plugins enabled:
+By default, domstack ships with the following markdown-it plugins enabled:
 
 - [markdown-it](https://github.com/markdown-it/markdown-it)
 - [markdown-it-footnote](https://github.com/markdown-it/markdown-it-footnote)

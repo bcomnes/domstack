@@ -1,6 +1,6 @@
-# DOMStack Web Workers Example
+# domstack Web Workers Example
 
-This example demonstrates how to use web workers in a DOMStack project.
+This example demonstrates how to use web workers in a domstack project.
 
 ## Overview
 
@@ -28,10 +28,10 @@ This will start a development server and open the example in your browser.
 
 ## How It Works
 
-DOMStack supports web workers through a simple naming convention:
+domstack supports web workers through a simple naming convention:
 
 - Create files with the pattern `{name}.worker.js` in your page directories
-- During build, DOMStack generates a `workers.json` file with worker filename mappings
+- During build, domstack generates a `workers.json` file with worker filename mappings
 - Access dedicated and shared workers in your client code using this metadata
 
 ## Implementation Details
@@ -47,7 +47,7 @@ The example includes three web worker files:
 ### 2. Using Workers in Pages
 
 Worker code is separated into page-scoped files and client-side code in `client.js`.
-DOMStack generates a `workers.json` file with hashed worker paths:
+domstack generates a `workers.json` file with hashed worker paths:
 
 ```js
 // Fetch workers.json to get the hashed worker filenames
@@ -72,7 +72,7 @@ async function initializeWorkers() {
 
 ## What You'll Learn
 
-- How to create web worker files in DOMStack
+- How to create web worker files in domstack
 - How web workers are automatically bundled by the build system
 - How to use the `workers.json` file to access worker paths
 - How dedicated workers communicate directly and shared workers communicate through `MessagePort`
@@ -99,7 +99,7 @@ worker-example/
 
 ## Build Output
 
-When you build the project, DOMStack:
+When you build the project, domstack:
 
 1. Bundles each worker file with a unique hash in the filename
 2. Creates a `workers.json` file in each page directory that contains workers

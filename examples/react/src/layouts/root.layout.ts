@@ -41,7 +41,7 @@ export default function rootLayout ({
           <title>${`${title ? `${title}` : ''}${title && siteName ? ' | ' : ''}${siteName}`}</title>
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <meta name="color-scheme" content="light dark" />
-          <meta name="description" content="React with TypeScript and DOMStack example" />
+          <meta name="description" content="React with TypeScript and domstack example" />
           ${scripts
             ? scripts.map(script => html`<script type='module' src="${script.startsWith('/') ? `${basePath ?? ''}${script}` : script}" />`)
             : null}

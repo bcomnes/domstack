@@ -1,6 +1,6 @@
-# React with TypeScript in DOMStack
+# React with TypeScript in domstack
 
-This example demonstrates how to use React with TypeScript in DOMStack for client-side rendering. DOMStack does not include a JSX runtime by default, so this example opts into React with an `esbuild.settings.ts` file.
+This example demonstrates how to use React with TypeScript in domstack for client-side rendering. domstack does not include a JSX runtime by default, so this example opts into React with an `esbuild.settings.ts` file.
 
 ## What This Example Shows
 
@@ -8,7 +8,7 @@ This example demonstrates how to use React with TypeScript in DOMStack for clien
 - Client-side rendering with React components written in TypeScript
 - Type-safe React hooks for state management
 - TypeScript interfaces and type definitions
-- Integration with DOMStack's build system
+- Integration with domstack's build system
 
 ## Key Components
 

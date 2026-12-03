@@ -71,7 +71,7 @@ export function feedHtml (post: BlogPost, siteUrl: string): string {
 export function jsonFeed (posts: readonly BlogPost[], siteUrl: string): string {
   return JSON.stringify({
     version: 'https://jsonfeed.org/version/1.1',
-    title: 'DOMStack Blog',
+    title: 'domstack Blog',
     home_page_url: new URL('/blog/', siteUrl).href,
     feed_url: new URL('/feed.json', siteUrl).href,
     items: projectBlog(posts).blogFeed.map(post => ({

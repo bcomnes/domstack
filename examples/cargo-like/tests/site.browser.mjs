@@ -406,7 +406,7 @@ test('immersive layout: pinned backdrops, fitted type and top-right dock', async
   } finally { await page.close() }
 })
 
-test('Interval type study loads the local DOMStack font without clipping', async () => {
+test('Interval type study loads the local domstack font without clipping', async () => {
   const page = await openPage({ reducedMotion: 'reduce' }, '/#interval')
   try {
     const heading = page.locator('#interval .statement-title')

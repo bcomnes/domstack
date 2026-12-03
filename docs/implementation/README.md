@@ -6,7 +6,7 @@ handlebars: false
 
 # Implementation
 
-DOMStack coordinates page rendering, asset bundling, and file copying in a staged build.
+domstack coordinates page rendering, asset bundling, and file copying in a staged build.
 This guide explains the tools involved, the order of each phase, and how watch mode decides what to rebuild.
 
 ## Table of Contents
@@ -189,17 +189,17 @@ Watch mode coordinates three independent watchers:
 
 - **esbuild** uses `context.watch()` for global, layout, and page client bundles, styles, page-scoped Web Workers, and the site service worker.
 - **chokidar** watches page, layout, template, generated-pages, variable, and settings modules.
-  DOMStack uses the changed file and its dependency maps to choose a rebuild scope.
+  domstack uses the changed file and its dependency maps to choose a rebuild scope.
 - **cpx2** watches static assets under `src` and directories supplied with `--copy`, copying or removing their destination files directly.
 
 Chokidar events pass through a pure planner before any rebuild executes.
 The planner reads an explicit snapshot of discovery, dependency maps, and the previous page-build outcome; it does not perform I/O or mutate that state.
-DOMStack manages the watch session, queues changes, rebuilds affected outputs, and shuts down the watchers and server when stopped.
+domstack manages the watch session, queues changes, rebuilds affected outputs, and shuts down the watchers and server when stopped.
 
 <pre class="mermaid" tabindex="0" role="region" aria-label="Watch planning diagram">
 flowchart TD
   accTitle: Watch planning and execution
-  accDescr: Serialized Chokidar events produce a pure watch plan. DOMStack executes it, replans after bundle discovery when needed, and retains the last successful routing after page-build errors.
+  accDescr: Serialized Chokidar events produce a pure watch plan. domstack executes it, replans after bundle discovery when needed, and retains the last successful routing after page-build errors.
   EVENT["Chokidar event"] --> QUEUE["Serialize in the watch session"]
   subgraph PLANNING["Pure planning · no I/O"]
     direction TB
@@ -239,16 +239,16 @@ The one-shot manifest pipeline is not part of watch execution.
 You can also use `.js`, and TypeScript client bundles can use `.tsx`.
 See [Supported file types](../../docs/typescript/#supported-file-types) for all available extensions.
 
-DOMStack uses these rebuild scopes:
+domstack uses these rebuild scopes:
 
 - **esbuild only**: esbuild updates an existing browser entry without rendering HTML.
-- **Targeted page/template rebuild**: DOMStack renders only the affected source-backed pages or templates.
-- **Targeted generated-pages rebuild**: DOMStack renders and reconciles only the outputs owned by affected `*.pages.ts` files.
-- **Full page/template rebuild**: DOMStack renders every source-backed and generated page and every template without restarting esbuild.
-- **Full rebuild**: DOMStack rediscovers the source tree, restarts esbuild, renders all pages and templates, and refreshes its dependency maps.
+- **Targeted page/template rebuild**: domstack renders only the affected source-backed pages or templates.
+- **Targeted generated-pages rebuild**: domstack renders and reconciles only the outputs owned by affected `*.pages.ts` files.
+- **Full page/template rebuild**: domstack renders every source-backed and generated page and every template without restarting esbuild.
+- **Full rebuild**: domstack rediscovers the source tree, restarts esbuild, renders all pages and templates, and refreshes its dependency maps.
 
 Like templates, generated-pages modules rebuild when their own source or imported dependencies change.
-When a targeted build recomputes global data, DOMStack compares top-level values with the previous successful build and adds only subscribers of changed keys to the rebuild set.
+When a targeted build recomputes global data, domstack compares top-level values with the previous successful build and adds only subscribers of changed keys to the rebuild set.
 
 ### What triggers what
 
@@ -276,13 +276,13 @@ Adding or removing a file changes the set of discovered build inputs:
 | Page client, style, or Web Worker | Restart esbuild and rebuild that page |
 | Any other page, layout, template, generated-pages, variable, or settings file | Full rebuild |
 
-When a full page/template rebuild or targeted generated-pages rebuild no longer claims an output from the previous successful build, DOMStack removes that obsolete page or template output from `dest` without touching outputs owned by unaffected files.
+When a full page/template rebuild or targeted generated-pages rebuild no longer claims an output from the previous successful build, domstack removes that obsolete page or template output from `dest` without touching outputs owned by unaffected files.
 
 ### Dependency tracking
 
-DOMStack uses [`@11ty/dependency-tree`](https://github.com/11ty/eleventy-utils/tree/main/parse-deps) to statically analyze JavaScript and TypeScript imports and re-exports.
+domstack uses [`@11ty/dependency-tree`](https://github.com/11ty/eleventy-utils/tree/main/parse-deps) to statically analyze JavaScript and TypeScript imports and re-exports.
 The page watcher observes tracked imports within the source tree, including JSON files.
-DOMStack maintains dependency maps for:
+domstack maintains dependency maps for:
 
 - Layout dependencies, source-backed pages using each layout, and generated-page owner layout membership
 - TypeScript pages and adjacent page-variable dependencies
@@ -293,11 +293,11 @@ DOMStack maintains dependency maps for:
 The maps are created after the initial build and refreshed after successful page builds and structural rediscovery.
 Layout routing and generated-output ownership use reports from successful page builds.
 Dependency analysis is best-effort.
-When DOMStack cannot safely determine a targeted scope, it falls back to a broader rebuild or skips an unrelated changed module.
+When domstack cannot safely determine a targeted scope, it falls back to a broader rebuild or skips an unrelated changed module.
 
 esbuild tracks browser-entry dependencies independently.
 A module imported only by `client.ts` triggers rebundling without rendering page HTML.
-If the module also has server-side consumers, DOMStack rebuilds those consumers too.
+If the module also has server-side consumers, domstack rebuilds those consumers too.
 
 ### Stable entry filenames
 
@@ -319,11 +319,11 @@ Shared chunks remain content-hashed in both modes:
 chunks/[ext]/[name]-[hash]
 ```
 
-Page HTML points to stable entry files during watch mode. esbuild can update an entry and its chunk imports without requiring DOMStack to render the page again.
+Page HTML points to stable entry files during watch mode. esbuild can update an entry and its chunk imports without requiring domstack to render the page again.
 
 ### Manifest behavior
 
-Watch mode builds and rebundles the site service worker, but it does not finalize, return, or write the [DOMStack manifest](../advanced/output-manifest/).
+Watch mode builds and rebundles the site service worker, but it does not finalize, return, or write the [domstack manifest](../advanced/output-manifest/).
 Editing `domstack-manifest.settings.ts` does not trigger a watch rebuild unless it is also imported by server-side code.
 
 Use `domstack serve` when testing manifest-driven cache behavior.
@@ -333,4 +333,4 @@ Add `--domstackManifest` only when the service worker or test needs the public `
 ### Build serialization
 
 Chokidar events are serialized through a promise chain.
-Each page rebuild or esbuild restart completes before the next queued filesystem event is processed, preventing overlapping DOMStack rebuilds during rapid saves.
+Each page rebuild or esbuild restart completes before the next queued filesystem event is processed, preventing overlapping domstack rebuilds during rapid saves.

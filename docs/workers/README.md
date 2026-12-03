@@ -7,7 +7,7 @@ handlebars: false
 # Workers
 
 Use page-scoped web workers to move work off the browser's main thread, and a site service worker to control requests and caching.
-The DOMStack manifest provides an inventory of built files for service-worker policies and other tooling.
+The domstack manifest provides an inventory of built files for service-worker policies and other tooling.
 
 ## Table of Contents
 
@@ -16,7 +16,7 @@ The DOMStack manifest provides an inventory of built files for service-worker po
 ## Web workers
 
 You can write [dedicated workers](https://developer.mozilla.org/en-US/docs/Web/API/Worker) and [shared workers](https://developer.mozilla.org/en-US/docs/Web/API/SharedWorker) for a page by adding a file called `${name}.worker.ts` or `${name}.worker.js`, where `name` becomes the key for the worker filename in `workers.json`.
-DOMStack builds both worker kinds as ESM entry points similarly to page `client.ts` bundles and can split shared dependencies into chunks with the rest of your site.
+domstack builds both worker kinds as ESM entry points similarly to page `client.ts` bundles and can split shared dependencies into chunks with the rest of your site.
 
 ```
 page-directory/
@@ -98,7 +98,7 @@ See the [Web Workers Example](https://github.com/bcomnes/domstack/tree/master/ex
 
 ## Service workers
 
-DOMStack has full native support for [service workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API).
+domstack has full native support for [service workers](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API).
 Put one site service worker source file anywhere under `src` and domstack will build it to a stable
 root `/service-worker.js` output:
 
@@ -108,7 +108,7 @@ src/
     └── service-worker.ts
 ```
 
-DOMStack produces:
+domstack produces:
 
 ```txt
 public/
@@ -128,7 +128,7 @@ The
 entry filename is intentionally not content-hashed because browser service-worker update checks need
 a stable URL.
 
-DOMStack provides the service-worker URL and scope to browser bundles through esbuild `define` values:
+domstack provides the service-worker URL and scope to browser bundles through esbuild `define` values:
 
 | Define | Value |
 | --- | --- |
@@ -151,19 +151,19 @@ if (serviceWorkerUrl && serviceWorkerScope && 'serviceWorker' in navigator) {
 }
 ```
 
-DOMStack does not inject this into the default layout.
+domstack does not inject this into the default layout.
 Registration timing, update prompts, development opt-outs, and recovery behavior are application policy, so keep that logic in your global client or an imported client module.
 
 ### Registration and Web App Manifests
 
 Browsers allow service-worker registration only in a [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts), normally HTTPS in production or localhost during development.
 The service-worker script must be served from the same origin as the page.
-DOMStack emits it at the origin root so its default scope can cover the entire site.
-Register it with `type: 'module'` because DOMStack builds the worker as ESM.
+domstack emits it at the origin root so its default scope can cover the entire site.
+Register it with `type: 'module'` because domstack builds the worker as ESM.
 
 A [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) is not required to register or run a service worker.
 Add one when the site also needs installable-app metadata such as its name, icons, start URL, display mode, and theme colors.
-DOMStack does not generate this browser manifest.
+domstack does not generate this browser manifest.
 Author it as a [static asset](../../docs/assets/#static-assets) and reference it from the document head:
 
 ```html
@@ -173,14 +173,14 @@ Author it as a [static asset](../../docs/assets/#static-assets) and reference it
 
 See these complete examples:
 
-- [`static-mpa-offline`](https://github.com/bcomnes/domstack/tree/master/examples/static-mpa-offline/) uses DOMStack's manifest hooks with a custom service worker and registration lifecycle.
+- [`static-mpa-offline`](https://github.com/bcomnes/domstack/tree/master/examples/static-mpa-offline/) uses domstack's manifest hooks with a custom service worker and registration lifecycle.
 - [`static-mpa-workbox-offline`](https://github.com/bcomnes/domstack/tree/master/examples/static-mpa-workbox-offline/) implements the same offline MPA pattern with Workbox.
 
 > [!CAUTION]
-> DOMStack does not clean `dest` before building.
+> domstack does not clean `dest` before building.
 Clean the destination before deployment, especially after removing or renaming a service worker, so an old `/service-worker.js` cannot remain publicly available.
 
-## DOMStack manifest
+## domstack manifest
 
-The DOMStack manifest is build metadata for service workers, deployment tools, and other build-time integrations.
+The domstack manifest is build metadata for service workers, deployment tools, and other build-time integrations.
 See [Output manifest](../advanced/output-manifest/) for configuration, hooks, and service-worker integration.

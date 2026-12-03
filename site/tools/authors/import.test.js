@@ -94,7 +94,7 @@ test('failed reads are retried and clearing an in-flight read does not evict its
   assert.strictEqual(registry.get('alice'), replacement)
 })
 
-test('checked-in registry resolves the canonical DOMStack author', async () => {
+test('checked-in registry resolves the canonical domstack author', async () => {
   const authors = await resolveBlogAuthors(['bcomnes'], 'post.md')
   assert.deepEqual(authors.map(author => author.username), ['bcomnes'])
   assert.equal(authors[0].url, 'https://bret.io/')

@@ -6,7 +6,7 @@ handlebars: false
 
 # About
 
-DOMStack is a static site builder centered on ordinary files, standard web technologies, and a small set of conventions.
+domstack is a static site builder centered on ordinary files, standard web technologies, and a small set of conventions.
 These design goals explain its approach and the tradeoffs behind its features.
 
 ## Table of Contents
@@ -15,7 +15,7 @@ These design goals explain its approach and the tradeoffs behind its features.
 
 ## Design goals
 
-DOMStack aims to make building a website feel like working directly with the web platform, with a small set of dependable conventions layered on top.
+domstack aims to make building a website feel like working directly with the web platform, with a small set of dependable conventions layered on top.
 
 ### Be simple and dependable
 
@@ -60,7 +60,7 @@ DOMStack aims to make building a website feel like working directly with the web
 - Support TypeScript through Node.js type stripping and JavaScript through JSDoc.
   Leave static type checking to `tsc`.
 - Encourage directly runnable source modules.
-  Language servers, formatters, linters, and debuggers should work without understanding a DOMStack-specific language.
+  Language servers, formatters, linters, and debuggers should work without understanding a domstack-specific language.
 
 ### Prefer durable choices
 
@@ -70,17 +70,17 @@ DOMStack aims to make building a website feel like working directly with the web
 
 ## FAQ
 
-Why DOMStack?
+Why domstack?
 
-:   DOMStack is named after the [DOM (Document Object Model)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) and the concept of stacking technologies together to build websites.
+:   domstack is named after the [DOM (Document Object Model)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model) and the concept of stacking technologies together to build websites.
 It represents the layering of HTML, CSS, and JavaScript in a cohesive build system and its emphasis of using what we have rather than inventing brand new ideas or concepts.
 Also since I had to replace a Wallace and Gromit reference, it could  maybe also double as a [cheeky](https://youtu.be/tiJ4ffGZ7cM?t=77) homage to Node's former legend `substack`.
 
 How does `domstack` relate to [`top-bun`](https://www.npmjs.com/package/top-bun)?
 
 :   `top-bun` is the former name of `domstack` and was named after the bakery in Wallace & Gromit's [A Matter of Loaf and Death 🍞](https://www.youtube.com/watch?v=zXBmZLmfQZ4) which my kids were watching at the time.
-The project and package were renamed to DOMStack and `@domstack/static` in v11.
-See the [`top-bun` to DOMStack migration guide](../migrations/v11-migration.md) when updating an older project.
+The project and package were renamed to domstack and `@domstack/static` in v11.
+See the [`top-bun` to domstack migration guide](../migrations/v11-migration.md) when updating an older project.
 The `bun` project took off
 and hosed the projects chances at SEO!
 
@@ -95,13 +95,13 @@ Is this for real?
 
 :   Yes!
 The frontend space is crowded and brutal, and full of repeat ideas.
-DOMStack started and will remain as an opensource-for-one project and my goal is to explore ideas that I haven't seen manifest in ways I would like to see elsewhere.
+domstack started and will remain as an opensource-for-one project and my goal is to explore ideas that I haven't seen manifest in ways I would like to see elsewhere.
 Usage and contribution is encouraged and welcome and appreciated of course.
 I already consider the project a success for the goals I set out to achieve with it and don't plan to growth hack it at all.
 
 ## Project status
 
-DOMStack is actively developed and currently available as a v12 prerelease.
+domstack is actively developed and currently available as a v12 prerelease.
 Its core feature set includes:
 
 - Markdown, HTML, and TypeScript pages
@@ -113,10 +113,10 @@ Its core feature set includes:
 - Progressive watch rebuilds with dependency tracking
 - TypeScript, JavaScript, and client-bundle TSX support
 - Page-scoped Web Workers and a site service worker
-- The DOMStack build manifest
+- The domstack build manifest
 - A built-in development server powered by [`@domstack/sync`][domstack-sync]
 
 See the [GitHub roadmap](https://github.com/users/bcomnes/projects/3/) for planned work, or the [changelog](../../CHANGELOG.md) for completed changes.
-Issues, ideas, and examples of sites built with DOMStack are welcome.
+Issues, ideas, and examples of sites built with domstack are welcome.
 
 [domstack-sync]: https://www.npmjs.com/package/@domstack/sync

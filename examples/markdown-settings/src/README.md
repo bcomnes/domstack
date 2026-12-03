@@ -5,11 +5,11 @@ layout: root
 
 # Markdown-it Settings Example
 
-This page demonstrates how to customize Markdown rendering in DOMStack using the `markdown-it.settings.js` configuration file.
+This page demonstrates how to customize Markdown rendering in domstack using the `markdown-it.settings.js` configuration file.
 
 ## Custom Containers
 
-DOMStack allows you to create specialized content containers with custom styling using the markdown-it-container plugin.
+domstack allows you to create specialized content containers with custom styling using the markdown-it-container plugin.
 
 ### Warning Container
 

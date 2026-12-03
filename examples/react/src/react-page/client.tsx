@@ -193,7 +193,7 @@ const App: React.FC<AppProps> = ({ title = 'React Client-Side Rendering' }) => {
       <div className='info-panel'>
         <h3>About This Example</h3>
         <p>
-          This example demonstrates how to use React with TypeScript in DOMStack by configuring
+          This example demonstrates how to use React with TypeScript in domstack by configuring
           ESBuild to use React's TSX transformer instead of Preact.
         </p>
         <p>

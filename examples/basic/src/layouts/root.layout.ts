@@ -37,7 +37,7 @@ declare module '@domstack/static/types.js' {
 
 export const vars = {
   theme: 'light',
-  footer: { label: 'Built with DOMStack', showYear: false },
+  footer: { label: 'Built with domstack', showYear: false },
 } satisfies Pick<PageVars, 'theme' | 'footer'>
 
 const RootLayout: LayoutFunction<PageVars, string | HtmlResult, string> = async ({

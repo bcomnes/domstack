@@ -1,7 +1,7 @@
 <div class="worker-example">
   <h1>{{ vars.title }}</h1>
   <p>
-    This page demonstrates how to use web workers in DOMStack for offloading
+    This page demonstrates how to use web workers in domstack for offloading
     tasks from the main thread to maintain a responsive user interface.
   </p>
 
@@ -79,7 +79,7 @@
 
   <section class="code-example">
     <h2>Implementation</h2>
-    <p>Worker files use the <code>{name}.worker.js</code> naming convention. DOMStack generates a <code>workers.json</code> file with worker path mappings:</p>
+    <p>Worker files use the <code>{name}.worker.js</code> naming convention. domstack generates a <code>workers.json</code> file with worker path mappings:</p>
     <pre><code>// First, fetch the workers.json to get worker paths
 async function initializeWorkers() {
   const response = await fetch('./workers.json');

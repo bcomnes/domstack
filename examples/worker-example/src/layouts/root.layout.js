@@ -20,7 +20,7 @@ export default function rootLayout ({
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="${description || 'DOMStack Web Workers Example'}">
+  <meta name="description" content="${description || 'domstack Web Workers Example'}">
   <title>${title ? `${title} | ${siteName}` : siteName}</title>
   ${styles.map(style => `<link rel="stylesheet" href="${style}">`).join('\n  ')}
 </head>
@@ -38,7 +38,7 @@ export default function rootLayout ({
     </main>
     
     <footer class="footer">
-      <p>DOMStack Web Workers Example &copy; ${new Date().getFullYear()}</p>
+      <p>domstack Web Workers Example &copy; ${new Date().getFullYear()}</p>
     </footer>
   </div>
   

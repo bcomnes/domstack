@@ -21,7 +21,7 @@ Global browser assets preserve their source-relative directory when built into `
 For example, `src/assets/global.css` produces an output such as `dest/assets/global-[hash].css`.
 
 Only one file may match each global filename pattern.
-When DOMStack discovers a duplicate, it keeps the first file it found, skips the duplicate, and reports a warning.
+When domstack discovers a duplicate, it keeps the first file it found, skips the duplicate, and reports a warning.
 Define each global file once rather than relying on discovery order.
 
 > [!NOTE]
@@ -78,6 +78,6 @@ For projects that prefer explicit layers, each stylesheet can declare only its o
 }
 ```
 
-DOMStack loads default, global, layout, and page stylesheets in that order, which gives these layers the same low-to-high precedence when they are used.
+domstack loads default, global, layout, and page stylesheets in that order, which gives these layers the same low-to-high precedence when they are used.
 A global stylesheet does not need to enumerate the layout or page layers.
 This is a recommended organization pattern, not a requirement.

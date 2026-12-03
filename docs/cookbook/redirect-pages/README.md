@@ -120,7 +120,7 @@ export default function redirectLayout ({ vars }) {
 
 `redirectFrom` contains old same-origin public URL paths.
 `redirectOutputName()` converts directory URLs such as `/2020/old-slug/` to `2020/old-slug/index.html`.
-DOMStack's generated-output validation still rejects escaping paths such as `..`.
+domstack's generated-output validation still rejects escaping paths such as `..`.
 The redirect target comes from the current page's normalized `pageInfo.url`, so moving the page again only requires retaining its previous URLs in that page's metadata.
 `fragtml` escapes interpolated values by default, including attribute values and link text.
 
