@@ -115,3 +115,16 @@ See these repository tests for complete usage:
 - [`test-build.test.js`](https://github.com/bcomnes/domstack/blob/master/test-build.test.js) tests temporary output, `readOutput()`, copied directories, and cleanup.
 - [`default-layout/index.test.js`](https://github.com/bcomnes/domstack/blob/master/test-cases/default-layout/index.test.js) uses `testBuild()` for a focused output assertion.
 - [`generated-pages/index.test.js`](https://github.com/bcomnes/domstack/blob/master/test-cases/generated-pages/index.test.js) uses it with generated pages, global data, and templates.
+
+## Global data fingerprinting
+
+Use the named `fingerprint` export to verify in tests that values returned by `global.data` produce a stable, non-null watch-cache hash.
+Watch mode returns `null` for non-plain values (such as `Date`, `Map`, `Set`, class instances, or functions) and rebuilds subscribers on every edit.
+
+```js
+import assert from 'node:assert/strict'
+import { fingerprint } from '@domstack/static'
+
+assert.notEqual(fingerprint({ posts: [{ slug: 'hello' }] }), null)
+assert.equal(fingerprint({ publishedAt: new Date() }), null)
+```

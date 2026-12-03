@@ -89,7 +89,8 @@ src/page-name/page.html
 - `html` pages are the simplest page type in `domstack`.
   They let you build with raw html for when you don't want that page to have access to markdown features.
   Some pages are better off with just raw `html`, and the rules with building `html` in a real `html` file are much more flexible than inside of a `md` file.
-- `html` page variables can only be set in a `page.vars.ts` file inside the page directory.
+- `html` pages do not support YAML frontmatter, because most HTML syntax highlighters and editors do not support it (unlike Markdown tooling).
+  Set `html` page variables in an adjacent `page.vars.ts` (or `page.vars.js`) file inside the page directory instead.
 - `html` pages support [handlebars][hb] template placeholders.
 - You can disable `html` page [handlebars][hb] processing by setting the `handlebars` variable to `false`.
 

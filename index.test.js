@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import assert from 'node:assert'
 import { isAbsolute, resolve, join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { DomStack } from './index.js'
+import { DomStack, fingerprint } from './index.js'
 
 const tmpSrc = join(tmpdir(), 'domstack-test-src')
 const tmpDest = join(tmpdir(), 'domstack-test-dest')
@@ -62,4 +62,11 @@ test.describe('DomStack constructor - copy path resolution', () => {
       assert.ok(isAbsolute(p), `each copy path should be absolute, got: "${p}"`)
     }
   })
+})
+
+test('exports fingerprint for global-data cacheability checks', () => {
+  const hash = fingerprint({ posts: [{ slug: 'hello', title: 'Hello' }] })
+  assert.strictEqual(typeof hash, 'string')
+  assert.strictEqual(hash, fingerprint({ posts: [{ title: 'Hello', slug: 'hello' }] }))
+  assert.strictEqual(fingerprint({ publishedAt: new Date() }), null)
 })
