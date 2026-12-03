@@ -391,6 +391,13 @@ Entries are ordered outermost to innermost, preserving each layout's values even
 Direct layer access bypasses the cascade; use it for inspecting a value's source rather than normal application variable access.
 See [Inspecting layout variables](../data/#inspecting-layout-variables) for an example.
 
+Two top-level helpers from `@domstack/static` support `global.data` collections and watch-cache testing:
+
+- `queryPages(pages, options)` filters, sorts, and slices `PageData` collections (including `changes.upserted` in delta builds) without mutating the input array, breaking sort ties deterministically by `page.sourceId`.
+- `fingerprint(value)` computes the same watch-cache hash used for top-level `global.data` keys, returning `null` for non-plain values (such as `Date`, `Map`, `Set`, or class instances) so tests can verify collections remain watch-cacheable.
+
+See [Querying page collections](../api/#querying-page-collections) and [Global data fingerprinting](../api/#global-data-fingerprinting) for examples.
+
 ---
 
 ## Markdown and frontmatter dependency updates
@@ -548,6 +555,17 @@ export async function injectServiceWorkerPolicy (
 ```
 
 Bundling the finalized URL/revision list into the service worker is the standard precache workflow: the installed worker receives policy for exactly the outputs produced by the same build. If you intentionally need a separate custom artifact, write it from the hook with `context.writeFile()`.
+
+---
+
+## Watch mode ownership and build hand-off
+
+Watch mode tracks emitted outputs across rebuilds for source-backed `pageOutputs` hooks, `*.pages.*` generated pages, and `*.template.*` templates.
+When a page, generated-page factory, or template stops emitting a file, returns an empty result, or is deleted, watch mode removes the stale file from `dest` while preserving files still claimed by other owners.
+Partial files written before a streaming `pageOutputs`, `*.pages.*`, or `*.template.*` build fails are also tracked and removed on the next successful recovery build.
+
+Running `domstack build` while a matching watcher already owns `dest` delegates to the active watch session when output-affecting flags (`--copy`, `--ignore`, `--drafts`, `--noEsbuildMeta`, `--no-clean`) match the watcher's configuration.
+If those flags differ — or if `--domstackManifest` is requested, since watch mode disables the manifest pipeline — `domstack build` refuses delegation and prompts you to pass `--replace-watch`.
 
 ### Optionally write a public manifest
 
