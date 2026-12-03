@@ -13,6 +13,7 @@ import type { PageFunction as PageFunctionExport } from './lib/build-pages/outpu
 import type { PageOutputsFunction as PageOutputsFunctionExport } from './lib/build-pages/outputs/page-outputs.js'
 
 export type { DataDeps } from './lib/build-pages/global-data/data-deps.js'
+export type { PageSortValue, QueryPagesOptions } from './lib/helpers/query-pages.js'
 export type {
   GlobalDataChanges,
   GlobalDataDeltaChanges,

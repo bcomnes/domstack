@@ -1,3 +1,4 @@
+import { queryPages } from '../../index.js'
 import type { GlobalDataFunctionParams } from '../../types.ts'
 import type { DocsNavigationIndex, DocsPageVars } from '../layouts/docs/navigation.js'
 import { projectBlog, readBlogPost, type BlogData } from '../lib/blog.ts'
@@ -36,7 +37,17 @@ export default async function ({ pages, previousState, changes, setState }: Glob
 
   const docsNavigation = projectDocsNavigation(index.values())
   const docsIndexHtml = render(docsIndex(docsNavigation))
-  const blogPosts = await pMap(pages.filter(page => page.vars.layout === 'blog'), readBlogPost, { concurrency: MAX_CONCURRENCY })
+  const blogPosts = await pMap(
+    queryPages(pages, {
+      dir: 'blog',
+      includeDirIndex: false,
+      vars: { layout: 'blog' },
+      sortBy: 'publishDate',
+      order: 'desc',
+    }),
+    readBlogPost,
+    { concurrency: MAX_CONCURRENCY }
+  )
   const blog = projectBlog(blogPosts)
   setState(index)
   return { docsNavigation, docsIndexHtml, ...blog }

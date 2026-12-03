@@ -16,6 +16,7 @@ First, collect source-backed pages whose layout is `post`, validate and normaliz
 
 ```typescript
 // src/global.data.ts
+import { queryPages } from '@domstack/static'
 import type {
   AsyncGlobalDataFunction,
   GlobalDataFunctionParams,
@@ -41,9 +42,11 @@ export type BlogIndexesPagesData = Pick<GlobalData, 'blogIndexes'>
 type SourcePageVars = { layout?: string, title?: unknown, publishDate?: unknown }
 
 function collectBlogPosts (pages: GlobalDataFunctionParams<SourcePageVars>['pages']): BlogPost[] {
-  return pages
-    .filter(page => page.vars.layout === 'post')
-    .map(page => {
+  return queryPages(pages, {
+    vars: { layout: 'post' },
+    sortBy: 'publishDate',
+    order: 'desc',
+  }).map(page => {
       const value = page.vars.publishDate
       if (typeof value !== 'string' && !(value instanceof Date)) {
         throw new TypeError(`Post "${page.pageInfo.path}" needs a publishDate`)
@@ -60,7 +63,6 @@ function collectBlogPosts (pages: GlobalDataFunctionParams<SourcePageVars>['page
         publishDate: publishDate.toISOString(),
       }
     })
-    .sort((a, b) => b.publishDate.localeCompare(a.publishDate))
 }
 
 const globalData: AsyncGlobalDataFunction<GlobalData, SourcePageVars> = async ({ pages }) => {

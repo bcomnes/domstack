@@ -128,3 +128,31 @@ import { fingerprint } from '@domstack/static'
 assert.notEqual(fingerprint({ posts: [{ slug: 'hello' }] }), null)
 assert.equal(fingerprint({ publishedAt: new Date() }), null)
 ```
+
+## Querying page collections
+
+Use the named `queryPages` export inside `global.data` to filter, sort, and slice `pages` without mutating the input array.
+It supports directory prefix filtering (`dir`, `includeDirIndex`), `includeDrafts`, `includeCompose` (excluded by default), shallow `vars` matching, custom `where` predicates, `sortBy` / `order` (with deterministic `sourceId` tie-breaking), and `limit`.
+
+```js
+import { queryPages } from '@domstack/static'
+
+export default function ({ pages }) {
+  const posts = queryPages(pages, {
+    dir: 'blog',
+    includeDirIndex: false,
+    includeDrafts: false,
+    vars: { layout: 'blog' },
+    sortBy: 'publishDate',
+    order: 'desc',
+  })
+
+  return {
+    posts: posts.map(page => ({
+      url: page.pageInfo.url,
+      title: page.vars.title,
+      publishDate: page.vars.publishDate,
+    })),
+  }
+}
+```

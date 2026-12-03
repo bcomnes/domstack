@@ -1,4 +1,5 @@
 import { html, render } from 'fragtml'
+import { queryPages } from '@domstack/static'
 import type { AsyncGlobalDataFunction, GlobalDataFunctionParams } from '@domstack/static/types.js'
 
 // Frontmatter is input, not yet a validated feed or archive record.
@@ -70,26 +71,23 @@ function collectRedirects (pages: SourcePages): PageRedirect[] {
 }
 
 function collectBlogPosts (pages: SourcePages): BlogPost[] {
-  const blogPosts: BlogPost[] = []
+  const postPages = queryPages(pages, {
+    vars: { layout: 'post' },
+    where: page => {
+      const value = page.vars.publishDate
+      return (typeof value === 'string' || value instanceof Date) && !Number.isNaN(new Date(value.valueOf()).valueOf())
+    },
+    sortBy: page => new Date((page.vars.publishDate as string | Date).valueOf()),
+    order: 'desc',
+  })
 
-  for (const page of pages) {
-    const publishDateValue = page.vars.publishDate
-    if (page.vars.layout !== 'post' || (typeof publishDateValue !== 'string' && !(publishDateValue instanceof Date))) continue
-
-    const publishDate = new Date(publishDateValue.valueOf())
-    if (Number.isNaN(publishDate.valueOf())) continue
-
-    blogPosts.push({
-      path: page.pageInfo.path,
-      title: String(page.vars.title ?? 'Untitled'),
-      publishDate: publishDate.toISOString(),
-      description: String(page.vars.description ?? ''),
-      tags: Array.isArray(page.vars.tags) ? page.vars.tags.filter((tag): tag is string => typeof tag === 'string') : [],
-    })
-  }
-
-  blogPosts.sort((a, b) => b.publishDate.localeCompare(a.publishDate))
-  return blogPosts
+  return postPages.map(page => ({
+    path: page.pageInfo.path,
+    title: String(page.vars.title ?? 'Untitled'),
+    publishDate: new Date((page.vars.publishDate as string | Date).valueOf()).toISOString(),
+    description: String(page.vars.description ?? ''),
+    tags: Array.isArray(page.vars.tags) ? page.vars.tags.filter((tag): tag is string => typeof tag === 'string') : [],
+  }))
 }
 
 function collectBlogIndexes (blogPosts: BlogPost[]): BlogIndex[] {

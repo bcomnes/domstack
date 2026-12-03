@@ -16,6 +16,7 @@ import { DomStackWatcher } from './lib/watch/index.js'
 
 export { domstackBanner } from './lib/cli/banner.js'
 export { fingerprint } from './lib/build-pages/global-data/fingerprint.js'
+export { queryPages } from './lib/helpers/query-pages.js'
 export { PageData } from './lib/build-pages/page/page-data.js'
 export {
   DOMSTACK_MANIFEST_SCHEMA_ID,
