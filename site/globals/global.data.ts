@@ -1,5 +1,5 @@
-import { queryPages } from '../../index.js'
-import type { GlobalDataFunctionParams } from '../../types.ts'
+import { queryPages } from '@domstack/static'
+import type { GlobalDataFunctionParams } from '@domstack/static/types.js'
 import type { DocsNavigationIndex, DocsPageVars } from '../layouts/docs/navigation.js'
 import { projectBlog, readBlogPost, type BlogData } from '../lib/blog.ts'
 import { cpus } from 'node:os'
