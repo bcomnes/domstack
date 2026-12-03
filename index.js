@@ -8,9 +8,10 @@
  */
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
-import { basename, join, relative, resolve } from 'node:path'
+import { basename, isAbsolute, join, relative, resolve } from 'node:path'
 
 import { builder } from './lib/builder.js'
+import { toPosix } from './lib/helpers/path.js'
 import { createDomStackLogger } from './lib/logger.js'
 import { DomStackWatcher } from './lib/watch/index.js'
 
@@ -63,7 +64,7 @@ export class DomStack {
     this.#src = src
     this.#dest = dest
     const logger = opts.logger ?? createDomStackLogger()
-    this.opts = normalizeDomStackOpts(opts, dest)
+    this.opts = normalizeDomStackOpts(opts, src, dest)
 
     const copyDirs = this.opts.copy ?? []
     if (copyDirs.length > 0) {
@@ -148,11 +149,34 @@ export async function testBuild (src, opts = {}) {
 }
 
 /**
+ * Derive anchored `src`-relative ignore patterns for `--copy` directories that
+ * live inside `src` so they are copied verbatim without being processed as
+ * pages or static assets, and without ignoring same-named directories elsewhere
+ * in `src`.
+ * @param {string} src
+ * @param {string[]} copyDirs
+ * @returns {string[]}
+ */
+function copyDirIgnorePatterns (src, copyDirs) {
+  const absSrc = resolve(src)
+  /** @type {string[]} */
+  const patterns = []
+  for (const dir of copyDirs) {
+    const rel = relative(absSrc, dir)
+    if (rel !== '' && !rel.startsWith('..') && !isAbsolute(rel)) {
+      patterns.push(`/${toPosix(rel)}`)
+    }
+  }
+  return patterns
+}
+
+/**
  * @param {DomStackOpts} opts
+ * @param {string} src
  * @param {string} dest
  * @returns {DomStackOpts}
  */
-function normalizeDomStackOpts (opts, dest) {
+function normalizeDomStackOpts (opts, src, dest) {
   const buildOpts = { ...opts }
   delete buildOpts.logger
   const copyDirs = (buildOpts.copy ?? []).map(dir => resolve(dir))
@@ -163,7 +187,7 @@ function normalizeDomStackOpts (opts, dest) {
     ignore: [
       ...DEFAULT_IGNORES,
       basename(dest),
-      ...copyDirs.map(dir => basename(dir)),
+      ...copyDirIgnorePatterns(src, copyDirs),
       ...[buildOpts.ignore ?? []].flat(),
     ],
   }

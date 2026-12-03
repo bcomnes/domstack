@@ -1,9 +1,10 @@
 /** @import { DomStackOpts } from './lib/builder.js' */
 import { test } from 'node:test'
 import assert from 'node:assert'
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { isAbsolute, resolve, join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { DomStack, fingerprint } from './index.js'
+import { DomStack, fingerprint, testBuild } from './index.js'
 
 const tmpSrc = join(tmpdir(), 'domstack-test-src')
 const tmpDest = join(tmpdir(), 'domstack-test-dest')
@@ -69,4 +70,38 @@ test('exports fingerprint for global-data cacheability checks', () => {
   assert.strictEqual(typeof hash, 'string')
   assert.strictEqual(hash, fingerprint({ posts: [{ title: 'Hello', slug: 'hello' }] }))
   assert.strictEqual(fingerprint({ publishedAt: new Date() }), null)
+})
+
+test('copy directories only add anchored ignore patterns when inside src', async (t) => {
+  const outsideCopy = join(tmpdir(), 'domstack-outside-images')
+  const nestedCopy = join(tmpSrc, 'nested', 'legacy')
+  const ds = new DomStack(tmpSrc, tmpDest, { copy: [outsideCopy, nestedCopy] })
+  assert.ok(!ds.opts.ignore?.includes('domstack-outside-images'), 'external copy dir basename is not added to ignore')
+  assert.ok(!ds.opts.ignore?.includes('legacy'), 'nested copy dir bare basename is not added to ignore')
+  assert.ok(ds.opts.ignore?.includes('/nested/legacy'), 'nested copy dir is ignored via anchored src-relative path')
+
+  // End-to-end verification: external `--copy images` does not hide `src/blog/images/`,
+  // and nested `--copy src/legacy` does not hide `src/blog/legacy/`.
+  const root = await mkdtemp(join(import.meta.dirname, 'tmp-copy-ignore-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const src = join(root, 'src')
+  const externalImages = join(root, 'images')
+  const nestedLegacy = join(src, 'legacy')
+  await mkdir(join(src, 'blog/images'), { recursive: true })
+  await mkdir(join(src, 'blog/legacy'), { recursive: true })
+  await mkdir(externalImages, { recursive: true })
+  await mkdir(nestedLegacy, { recursive: true })
+  await writeFile(join(src, 'root.layout.js'), 'export default ({ children }) => children\n')
+  await writeFile(join(src, 'page.md'), '# Home\n')
+  await writeFile(join(src, 'blog/images/photo.txt'), 'src-image')
+  await writeFile(join(src, 'blog/legacy/page.md'), '# Blog legacy\n')
+  await writeFile(join(externalImages, 'banner.txt'), 'copied-banner')
+  await writeFile(join(nestedLegacy, 'archived.html'), '<p>archived</p>')
+
+  const build = await testBuild(src, { copy: [externalImages, nestedLegacy] })
+  t.after(() => build.cleanup())
+  assert.strictEqual(await build.readOutput('blog/images/photo.txt'), 'src-image')
+  assert.match(await build.readOutput('blog/legacy/index.html'), /Blog legacy/)
+  assert.strictEqual(await build.readOutput('banner.txt'), 'copied-banner')
+  assert.strictEqual(await build.readOutput('archived.html'), '<p>archived</p>')
 })
