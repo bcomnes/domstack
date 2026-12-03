@@ -22,7 +22,14 @@ Files ending in `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.
 ### `--copy` directories
 
 You can specify directories to copy into your `dest` directory using the `--copy` flag.
-Everything in those directories will be copied as-is into the destination, including js, css, html and markdown, preserving the internal directory structure.
+Everything inside those directories is copied as-is and merged into the root of `dest`, including `.js`, `.css`, `.html`, and `.md` files, preserving their internal directory structure.
+
+> [!IMPORTANT]
+> `--copy <dir>` copies the **contents** of `<dir>` directly into `dest` — the top-level directory name is **not** preserved.
+> For example, `--copy images` copies `images/logo.png` to `public/logo.png`, not `public/images/logo.png`.
+>
+> For ordinary static assets (like images or media), place them directly inside `src/` (for example `src/images/`) so DOMStack copies them 1:1 to `public/images/`.
+> `--copy` is intended for files that would otherwise conflict with DOMStack's processing (such as legacy `.html`, `.js`, `.css`, or `.md` files), and any desired destination subdirectories should be mirrored inside the copy root (for example `legacy/images/logo.png` with `--copy legacy`).
 
 > [!NOTE]
 > `--copy` intentionally accepts directories, not individual files.
