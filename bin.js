@@ -121,7 +121,7 @@ async function run () {
       if (argv['replace-watch']) {
         const results = await replaceWatchBuild(src, dest, error.destination, domStack.opts)
         if (results) return results
-      } else if (await delegateWatchBuild(src, error.destination, argv)) return
+      } else if (await delegateWatchBuild(src, error.destination, domStack.opts)) return
       throw error
     }
   }
