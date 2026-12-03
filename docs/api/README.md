@@ -132,7 +132,7 @@ assert.equal(fingerprint({ publishedAt: new Date() }), null)
 ## Querying page collections
 
 Use the named `queryPages` export inside `global.data` to filter, sort, and slice `pages` without mutating the input array.
-It supports directory prefix filtering (`dir`, `includeDirIndex`), `includeDrafts`, `includeCompose` (excluded by default), shallow `vars` matching, custom `where` predicates, `sortBy` / `order` (with deterministic `sourceId` tie-breaking), and `limit`.
+It supports directory prefix filtering (`dir`, `includeDirIndex`), `includeDrafts`, `includeCompose` (excluded by default), shallow `vars` matching, custom `where` predicates, `sortBy` / `order` (with `order`-aware `sourceId` tie-breaking) or a custom `compare(a, b)` comparator, and `limit`.
 
 ```js
 import { queryPages } from '@domstack/static'
