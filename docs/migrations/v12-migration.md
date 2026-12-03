@@ -65,7 +65,11 @@ v12 also adds `--serve` for a production-like, one-shot preview. It builds once 
 domstack --serve --port 4000
 ```
 
-`--port` is valid only with `--serve`. Do not combine `--serve` with `--watch` or `--watch-only`. Use `--watch` for development and `--serve` for final output, service-worker, and cache-lifecycle testing.
+`--port` is valid with both `watch` (`--watch`) and `serve` (`--serve`).
+Do not combine `--serve` with `--watch` or `--watch-only`.
+Use `watch` (`--watch`) for development and `serve` (`--serve`) for final output, service-worker, and cache-lifecycle testing.
+v12 also introduces explicit subcommands (`domstack build`, `domstack watch`, `domstack serve`, `domstack sessions`, and `domstack eject`) alongside the legacy mode flags.
+`domstack eject` now supports feature presets (`--language`, `--framework`, `--css`, and `--yes`) for scaffolding TypeScript/JavaScript, Preact/React, and mine.css/Tailwind setups.
 
 ---
 
@@ -451,6 +455,24 @@ See [Generated pages](../generation/#generated-pages) for all export forms, type
 
 ---
 
+## Composition pages
+
+v12 adds `.compose.` source pages (such as `slide.compose.md` or `card.compose.ts`) for content that participates in discovery and `global.data` without publishing a standalone HTML file.
+Composition pages have `pageInfo.compose === true`, appear in `pages` during `global.data` (excluded by default from `queryPages()` unless `includeCompose: true`), and trigger progressive watch rebuilds for any consumers subscribed to their derived data.
+
+---
+
+## One-shot builds clean the destination by default
+
+Starting in v12.4.0, one-shot `domstack build` and `new DomStack(src, dest).build()` runs empty `dest` (including hidden files) before writing new output so deleted pages and assets do not linger between builds.
+Watch mode does not wipe `dest` on rebuilds.
+
+If your build scripts previously ran `rm -rf public && domstack`, you can remove the manual cleanup step.
+If you intentionally keep unrelated files in `dest`, pass `--no-clean` on the CLI or `{ clean: false }` in the programmatic API.
+Cleanup preserves the destination directory itself and refuses unsafe targets such as filesystem roots, your home directory, shared temp directories, or paths containing `cwd`, `src`, or `--copy` inputs.
+
+---
+
 ## Programmatic test builds
 
 v12 adds the `testBuild()` helper for isolated programmatic build tests. It creates a temporary destination, runs a build, and returns the build results plus the temporary path and a cleanup function.
@@ -558,14 +580,18 @@ Bundling the finalized URL/revision list into the service worker is the standard
 
 ---
 
-## Watch mode ownership and build hand-off
+## Watch sessions, ownership, and build hand-off
+
+Builds and watchers acquire an exclusive filesystem claim on `dest` to prevent concurrent writers on the same machine from corrupting output.
+Programmatic builds targeting a claimed or overlapping destination reject with error code `DOMSTACK_DESTINATION_IN_USE`.
+Use `domstack sessions` (or `domstack sessions --json`) to inspect active local watch sessions, their source/destination paths, and their bound preview/UI ports.
 
 Watch mode tracks emitted outputs across rebuilds for source-backed `pageOutputs` hooks, `*.pages.*` generated pages, and `*.template.*` templates.
 When a page, generated-page factory, or template stops emitting a file, returns an empty result, or is deleted, watch mode removes the stale file from `dest` while preserving files still claimed by other owners.
 Partial files written before a streaming `pageOutputs`, `*.pages.*`, or `*.template.*` build fails are also tracked and removed on the next successful recovery build.
 
-Running `domstack build` while a matching watcher already owns `dest` delegates to the active watch session when output-affecting flags (`--copy`, `--ignore`, `--drafts`, `--noEsbuildMeta`, `--no-clean`) match the watcher's configuration.
-If those flags differ — or if `--domstackManifest` is requested, since watch mode disables the manifest pipeline — `domstack build` refuses delegation and prompts you to pass `--replace-watch`.
+Running `domstack build` while a matching watcher already owns `dest` delegates to the active watch session (waiting for any pending watch work to finish without forcing an idle full rebuild) when output-affecting flags (`--copy`, `--ignore`, `--drafts`, `--noEsbuildMeta`, `--no-clean`) match the watcher's configuration.
+If those flags differ — or if `--domstackManifest` is requested, since watch mode disables the manifest pipeline — `domstack build` refuses delegation and prompts you to pass `--replace-watch`, which stops the matching watcher and runs a one-shot build.
 
 ### Optionally write a public manifest
 
