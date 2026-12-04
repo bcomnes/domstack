@@ -25,16 +25,17 @@ You can specify directories to copy into your `dest` directory using the `--copy
 Everything inside those directories is copied as-is and merged into the root of `dest`, including `.js`, `.css`, `.html`, and `.md` files, preserving their internal directory structure.
 
 > [!IMPORTANT]
-> `--copy <dir>` copies the **contents** of `<dir>` directly into `dest` — the top-level directory name is **not** preserved.
+> By default, `--copy <dir>` copies the **contents** of `<dir>` directly into `dest` — the top-level directory name is **not** preserved.
 > For example, `--copy images` copies `images/logo.png` to `public/logo.png`, not `public/images/logo.png`.
 >
-> For ordinary static assets (like images or media), place them directly inside `src/` (for example `src/images/`) so domstack copies them 1:1 to `public/images/`.
-> `--copy` is intended for files that would otherwise conflict with domstack's processing (such as legacy `.html`, `.js`, `.css`, or `.md` files), and any desired destination subdirectories should be mirrored inside the copy root (for example `legacy/images/logo.png` with `--copy legacy`).
+> To copy into a subdirectory inside `dest`, append a destination subpath with `:` (for example `--copy images:images` or `--copy ./old-media:assets/media`).
+> For ordinary static assets (like images or media), placing them directly inside `src/` (for example `src/images/`) still copies them 1:1 to `public/images/` with no flag needed.
+> `--copy` is intended for files that would otherwise conflict with domstack's processing (such as legacy `.html`, `.js`, `.css`, or `.md` files).
 
 > [!NOTE]
 > `--copy` intentionally accepts directories, not individual files.
-Place a file in a directory whose structure encodes its desired destination path.
-To copy multiple directories, repeat the flag: `domstack --copy oldsite --copy archived-docs`.
+Place a file in a directory whose structure encodes its desired destination path, or map it with `--copy <dir>:<dest-subpath>`.
+To copy multiple directories, repeat the flag: `domstack --copy oldsite --copy archived-docs:archive`.
 
 > [!WARNING]
 > domstack does not detect conflicts between copied directories and other build output.
@@ -45,12 +46,17 @@ Copy directories can be in the src directory allowing for nested builds.
 In this case they are added to the ignore glob and ignored by the rest of `domstack`.
 
 > [!NOTE]
-> When using the programmatic `DomStack` constructor, `copy` entries may be relative or absolute paths.
-Relative paths are resolved from the current working directory, matching the CLI `--copy` behavior, before being stored in `domstack.opts.copy` and passed to the copy build step.
+> When using the programmatic `DomStack` constructor, `copy` entries may be relative or absolute path strings (`'./legacy-site'`), colon-mapped strings (`'./images:images'`), or `{ from, to }` objects (`{ from: './media', to: 'assets/media' }`).
+Relative source paths are resolved from the current working directory, matching the CLI `--copy` behavior, before being stored in `domstack.opts.copy` and passed to the copy build step.
 >
 > ```typescript
 > const site = new DomStack('src', 'public', {
->   copy: ['./legacy-site', '/srv/shared-docs'],
+>   copy: [
+>     './legacy-site',
+>     '/srv/shared-docs',
+>     './images:images',
+>     { from: './media', to: 'assets/media' },
+>   ],
 > })
 > ```
 
