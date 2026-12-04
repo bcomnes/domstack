@@ -17,6 +17,9 @@ jobs:
       matrix:
         os: [ubuntu-latest]
         node-version: [lts/*, latest]
+        include:
+          - os: macos-latest
+            node-version: lts/*
 
     steps:
       - uses: actions/checkout@v7
@@ -27,33 +30,29 @@ jobs:
           check-latest: true
       - run: npm i
       - name: Install Playwright Chromium
+        if: runner.os == 'Linux'
         run: npx playwright install --with-deps --only-shell chromium
       - name: Run tests
+        if: runner.os == 'Linux'
         run: npm test
+      - name: Run Node test suite (macOS)
+        if: runner.os == 'macOS'
+        run: npm run build:defaults && npm run test:node-test
       - name: Upload Playwright failure artifacts
-        if: failure()
+        if: failure() && runner.os == 'Linux'
         uses: actions/upload-artifact@v7
         with:
           name: playwright-${{ strategy.job-index }}
           path: test-results/playwright/
           if-no-files-found: ignore
       - name: Coveralls
+        if: runner.os == 'Linux'
         uses: coverallsapp/github-action@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: lcov.info
           parallel: true
           fail-on-error: false
-
-  destination-claims-macos:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-      - run: npm i
-      - run: node --test --test-timeout=30000 lib/destination-claim.test.js lib/watch/control.test.js lib/watch/lifecycle-tests/index.test.js lib/cli/tests/commands.test.js
 
   coverage:
     needs: test
