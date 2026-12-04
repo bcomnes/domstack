@@ -60,7 +60,7 @@ test.describe('DomStack constructor - copy path resolution', () => {
     const copy = ds.opts.copy ?? []
     assert.strictEqual(copy.length, 2, 'two copy entries')
     for (const p of copy) {
-      assert.ok(isAbsolute(p), `each copy path should be absolute, got: "${p}"`)
+      assert.ok(typeof p === 'string' && isAbsolute(p), `each copy path should be absolute, got: "${String(p)}"`)
     }
   })
 })
@@ -104,4 +104,29 @@ test('copy directories only add anchored ignore patterns when inside src', async
   assert.match(await build.readOutput('blog/legacy/index.html'), /Blog legacy/)
   assert.strictEqual(await build.readOutput('banner.txt'), 'copied-banner')
   assert.strictEqual(await build.readOutput('archived.html'), '<p>archived</p>')
+})
+
+test('copy entries support destination subpath mappings via string and object syntax', async (t) => {
+  const root = await mkdtemp(join(import.meta.dirname, 'tmp-copy-map-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const src = join(root, 'src')
+  const images = join(root, 'images')
+  const media = join(root, 'media')
+  await mkdir(src, { recursive: true })
+  await mkdir(join(images, '2026'), { recursive: true })
+  await mkdir(media, { recursive: true })
+  await writeFile(join(src, 'root.layout.js'), 'export default ({ children }) => children\n')
+  await writeFile(join(src, 'page.md'), '# Home\n')
+  await writeFile(join(images, '2026/logo.txt'), 'logo-bytes')
+  await writeFile(join(media, 'clip.txt'), 'clip-bytes')
+
+  const build = await testBuild(src, {
+    copy: [
+      `${images}:images`,
+      { from: media, to: 'assets/media' },
+    ],
+  })
+  t.after(() => build.cleanup())
+  assert.strictEqual(await build.readOutput('images/2026/logo.txt'), 'logo-bytes')
+  assert.strictEqual(await build.readOutput('assets/media/clip.txt'), 'clip-bytes')
 })

@@ -79,7 +79,7 @@ async function run () {
   if (argv['copy']) {
     const copyPaths = Array.isArray(argv['copy']) ? argv['copy'] : [argv['copy']]
     // @ts-expect-error
-    opts.copy = copyPaths.map(p => resolve(cwd, p))
+    opts.copy = copyPaths
   }
 
   const logger = createDomStackLogger(argv['verbose'] ? 'debug' : 'info')

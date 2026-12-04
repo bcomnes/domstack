@@ -602,6 +602,14 @@ Each entry provides `{ url, source, ext, type, as, bundle }` for non-entry files
 Watch mode automatically rebuilds affected pages when a bundle's emitted assets change.
 See [Preloading bundled assets (fonts)](../layouts/#preloading-bundled-assets-fonts) for examples.
 
+---
+
+## `--copy` destination subpath mapping
+
+`--copy` continues to copy a directory's contents into the root of `dest` by default, and now also supports an optional POSIX destination subpath with `:` (such as `--copy images:images` or `--copy ./old-media:assets/media`) and `{ from, to }` objects in `DomStackOpts.copy`.
+Copy directories only add anchored `src`-relative ignore patterns when they live inside `src`, so external copy folders no longer hide same-named subdirectories inside `src`.
+See [`--copy` directories](../assets/#--copy-directories) for examples and path rules.
+
 ### Optionally write a public manifest
 
 Most service-worker integrations only need the settings module and `manifestBuilt` hook. Write `/domstack-manifest.json` when another runtime or deployment tool needs to fetch the manifest:

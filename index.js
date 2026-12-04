@@ -2,6 +2,7 @@
 
 /**
  * @import { DomStackOpts, Results } from './lib/builder.js'
+ * @import { CopyEntry } from './lib/helpers/copy-entry.js'
  * @import { TestBuildResult } from './types.js'
  * @import { WatchOptions } from './lib/watch/index.js'
 
@@ -11,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { basename, isAbsolute, join, relative, resolve } from 'node:path'
 
 import { builder } from './lib/builder.js'
+import { normalizeCopyEntry, parseCopyEntry } from './lib/helpers/copy-entry.js'
 import { toPosix } from './lib/helpers/path.js'
 import { createDomStackLogger } from './lib/logger.js'
 import { DomStackWatcher } from './lib/watch/index.js'
@@ -69,7 +71,8 @@ export class DomStack {
     const copyDirs = this.opts.copy ?? []
     if (copyDirs.length > 0) {
       const absDest = resolve(this.#dest)
-      for (const copyDir of copyDirs) {
+      for (const copyEntry of copyDirs) {
+        const copyDir = parseCopyEntry(copyEntry).from
         // Copy dirs can be in the src dir (nested builds), but not in the dest dir.
         const relToDest = relative(absDest, copyDir)
         if (relToDest === '' || !relToDest.startsWith('..')) {
@@ -154,14 +157,15 @@ export async function testBuild (src, opts = {}) {
  * pages or static assets, and without ignoring same-named directories elsewhere
  * in `src`.
  * @param {string} src
- * @param {string[]} copyDirs
+ * @param {CopyEntry[]} copyDirs
  * @returns {string[]}
  */
 function copyDirIgnorePatterns (src, copyDirs) {
   const absSrc = resolve(src)
   /** @type {string[]} */
   const patterns = []
-  for (const dir of copyDirs) {
+  for (const entry of copyDirs) {
+    const dir = parseCopyEntry(entry).from
     const rel = relative(absSrc, dir)
     if (rel !== '' && !rel.startsWith('..') && !isAbsolute(rel)) {
       patterns.push(`/${toPosix(rel)}`)
@@ -179,7 +183,7 @@ function copyDirIgnorePatterns (src, copyDirs) {
 function normalizeDomStackOpts (opts, src, dest) {
   const buildOpts = { ...opts }
   delete buildOpts.logger
-  const copyDirs = (buildOpts.copy ?? []).map(dir => resolve(dir))
+  const copyDirs = (buildOpts.copy ?? []).map(entry => normalizeCopyEntry(entry, dest))
 
   return {
     ...buildOpts,
