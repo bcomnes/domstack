@@ -9,7 +9,8 @@
     "#types": {
       "types": "./types.d.ts",
       "default": "./types.ts"
-    }
+    },
+    "#helpers/*": "./lib/helpers/*"
   },
   "bin": {
     "domstack": "./bin.js",
