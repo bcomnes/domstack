@@ -1,7 +1,7 @@
 /** @import { DomStackOpts } from './lib/builder.js' */
 import { test } from 'node:test'
 import assert from 'node:assert'
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { isAbsolute, resolve, join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { DomStack, fingerprint, testBuild } from './index.js'
@@ -129,4 +129,34 @@ test('copy entries support destination subpath mappings via string and object sy
   t.after(() => build.cleanup())
   assert.strictEqual(await build.readOutput('images/2026/logo.txt'), 'logo-bytes')
   assert.strictEqual(await build.readOutput('assets/media/clip.txt'), 'clip-bytes')
+})
+
+test('dest only adds an anchored ignore pattern when inside src', async (t) => {
+  const outsideDs = new DomStack(tmpSrc, tmpDest)
+  assert.ok(!outsideDs.opts.ignore?.includes('domstack-test-dest'), 'external dest basename is not added to ignore')
+
+  const nestedDest = join(tmpSrc, 'build', 'public')
+  const nestedDs = new DomStack(tmpSrc, nestedDest)
+  assert.ok(!nestedDs.opts.ignore?.includes('public'), 'nested dest bare basename is not added to ignore')
+  assert.ok(nestedDs.opts.ignore?.includes('/build/public'), 'nested dest is ignored via anchored src-relative path')
+
+  // End-to-end verification: external `dest = public` does not hide `src/docs/public/page.md`,
+  // and nested `dest = src/public` does not hide `src/docs/public/page.md`.
+  const root = await mkdtemp(join(import.meta.dirname, 'tmp-dest-ignore-'))
+  t.after(() => rm(root, { recursive: true, force: true }))
+  const src = join(root, 'src')
+  const externalDest = join(root, 'public')
+  await mkdir(join(src, 'docs/public'), { recursive: true })
+  await writeFile(join(src, 'root.layout.js'), 'export default ({ children }) => children\n')
+  await writeFile(join(src, 'page.md'), '# Home\n')
+  await writeFile(join(src, 'docs/public/page.md'), '# Docs public\n')
+
+  const externalBuild = new DomStack(src, externalDest)
+  await externalBuild.build()
+  assert.match(await readFile(join(externalDest, 'docs/public/index.html'), 'utf8'), /Docs public/)
+
+  const nestedBuildDest = join(src, 'public')
+  const nestedBuild = new DomStack(src, nestedBuildDest)
+  await nestedBuild.build()
+  assert.match(await readFile(join(nestedBuildDest, 'docs/public/index.html'), 'utf8'), /Docs public/)
 })
