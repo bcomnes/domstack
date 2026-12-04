@@ -22,7 +22,7 @@ function editUrl (sourceRelname: string): string {
   return 'https://github.com/bcomnes/domstack/edit/master/' + sourceRelname.replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/')
 }
 
-const rootLayout: LayoutFunction<RootVars, string | HtmlResult, string> = ({ children, vars, page, scripts, styles }) => {
+const rootLayout: LayoutFunction<RootVars, string | HtmlResult, string> = ({ children, vars, page, scripts, styles, assets }) => {
   const isDocs = vars.layout === 'docs'
   const ownsMain = isDocs || vars.layout === 'blog' || vars.layout === 'blog-index'
   const content = typeof children === 'string' ? raw(children) : children
@@ -31,6 +31,11 @@ const rootLayout: LayoutFunction<RootVars, string | HtmlResult, string> = ({ chi
   const examples = navigationHref(page.url, '/docs/example-projects/')
   const blog = navigationHref(page.url, '/blog/')
   const assetUrl = (path: string): string => path.startsWith('/') ? `${vars.basePath ?? ''}${path}` : path
+  const fontPreloads: HtmlResult[] = []
+  for (const asset of assets ?? []) {
+    if (asset.as !== 'font') continue
+    fontPreloads.push(html`<link rel="preload" as="font" ${asset.type ? html`type="${asset.type}"` : null} href="${assetUrl(asset.url)}" crossorigin />`)
+  }
   // Neocities redirects flat HTML page URLs to their extensionless counterparts.
   const pageUrl = vars.siteUrl ? new URL(assetUrl(page.url.replace(/\.html$/, '')), vars.siteUrl).href : undefined
   const title = vars.title ? `${vars.title} | domstack` : 'domstack'
@@ -76,6 +81,7 @@ const rootLayout: LayoutFunction<RootVars, string | HtmlResult, string> = ({ chi
         <link rel="alternate" type="application/feed+json" title="domstack Blog — JSON Feed" href="${assetUrl('/feed.json')}" />
         <link rel="alternate" type="application/atom+xml" title="domstack Blog — Atom Feed" href="${assetUrl('/feed.xml')}" />
         ${vars.ahrefsAnalyticsKey ? html`<script src="https://analytics.ahrefs.com/analytics.js" data-key="${vars.ahrefsAnalyticsKey}" async></script>` : null}
+        ${fontPreloads}
         ${styles?.map(style => html`<link rel="stylesheet" href="${assetUrl(style)}" />`)}
         ${scripts?.map(script => html`<script type="module" src="${assetUrl(script)}"></script>`)}
       </head>

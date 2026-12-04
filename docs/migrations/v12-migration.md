@@ -593,6 +593,15 @@ Partial files written before a streaming `pageOutputs`, `*.pages.*`, or `*.templ
 Running `domstack build` while a matching watcher already owns `dest` delegates to the active watch session (waiting for any pending watch work to finish without forcing an idle full rebuild) when output-affecting flags (`--copy`, `--ignore`, `--drafts`, `--noEsbuildMeta`, `--no-clean`) match the watcher's configuration.
 If those flags differ — or if `--domstackManifest` is requested, since watch mode disables the manifest pipeline — `domstack build` refuses delegation and prompts you to pass `--replace-watch`, which stops the matching watcher and runs a one-shot build.
 
+---
+
+## Bundle-emitted assets in layouts and pages
+
+Layouts and pages now receive a page-scoped `assets` array (`BundleAsset[]` from `@domstack/static/types.js`) alongside `styles`, `scripts`, and `workers`.
+Each entry provides `{ url, source, ext, type, as, bundle }` for non-entry files emitted by esbuild for that page's bundles (such as hashed `.woff2` or `.ttf` fonts imported via CSS `@import` or `url()`), allowing layouts to emit `<link rel="preload">` tags without hardcoding hashed filenames.
+Watch mode automatically rebuilds affected pages when a bundle's emitted assets change.
+See [Preloading bundled assets (fonts)](../layouts/#preloading-bundled-assets-fonts) for examples.
+
 ### Optionally write a public manifest
 
 Most service-worker integrations only need the settings module and `manifestBuilt` hook. Write `/domstack-manifest.json` when another runtime or deployment tool needs to fetch the manifest:

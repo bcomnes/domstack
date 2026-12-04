@@ -169,9 +169,38 @@ See [Page data and introspection](../data/#page-data-and-introspection) for deta
 - `data`: Only the top-level global-data keys declared by this layout through `vars.dataDeps`.
 - `scripts`: array of paths that should be included onto the page in a script tag src with type `module`.
 - `styles`: array of paths that should be included onto the page in a `link rel="stylesheet"` tag with the `href` pointing to the paths in the array.
+- `assets`: array of non-entry `BundleAsset` objects (`{ url, source, ext, type, as, bundle }`) emitted by esbuild for the bundles loaded on this page (such as hashed `.woff2` or `.ttf` fonts imported via CSS `@import` or `url()`), useful for emitting `<link rel="preload">` tags.
 - `children`: The immediate child's render result: the page's content for the innermost layout, or the next inner layout's return value for a parent.
 Markdown and HTML pages return strings; TypeScript pages and nested layouts may return other values.
 - `page`: An object with metadata and other facts about the current page being rendered into the template.
+
+### Preloading bundled assets (fonts)
+
+Layouts can preload hashed fonts emitted by CSS `@import` or `url(...)` using `assets`.
+When a site only bundles one or two local fonts, collect `<link rel="preload">` tags for any entry where `asset.as === 'font'` and interpolate them into `<head>`:
+
+```typescript
+const fontPreloads = []
+for (const asset of assets ?? []) {
+  if (asset.as !== 'font') continue
+  fontPreloads.push(html`
+    <link rel="preload" as="font" ${asset.type ? html`type="${asset.type}"` : null} href="${asset.url}" crossorigin />
+  `)
+}
+```
+
+When importing multi-subset font packages such as `@fontsource/*` (which emit separate `.woff2` files for `latin`, `latin-ext`, `cyrillic`, `greek`, and other unicode ranges), narrow by `asset.source` so pages only preload the subset they actually use:
+
+```typescript
+const fontPreloads = []
+for (const asset of assets ?? []) {
+  if (asset.as !== 'font') continue
+  if (!asset.source?.includes('inter-latin-400-normal')) continue
+  fontPreloads.push(html`
+    <link rel="preload" as="font" ${asset.type ? html`type="${asset.type}"` : null} href="${asset.url}" crossorigin />
+  `)
+}
+```
 
 ## The default `root.layout.ts`
 

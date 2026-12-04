@@ -32,6 +32,7 @@ export type {
 } from './lib/build-pages/outputs/page-outputs.js'
 
 export type { BuildOptions } from 'esbuild'
+export type { BundleAsset, BundleAssetAs } from './lib/build-esbuild/index.js'
 export type { DomStackOpts, Results, SiteData } from './lib/builder.js'
 export type {
   AsyncGlobalDataFunction,
