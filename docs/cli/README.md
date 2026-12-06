@@ -127,6 +127,11 @@ domstack watch --no-serve
 Run each watcher in its own terminal and give each site a separate output folder.
 You don't have to pick a different port for each watcher: if the requested port is busy, domstack picks a free one and prints the URL to open.
 Use [`domstack sessions`](#domstack-sessions) to find those URLs again.
+If you try to start a second watcher for the same output folder, domstack refuses and, when it can find the existing session, prints its preview and UI URLs, PID, and start time.
+It shows source and destination paths relative to that watcher's project directory.
+On Unix-like systems it also shows the controlling terminal and immediate parent process when available, and names the terminal app if it recognizes one in the process ancestry.
+A terminal app may not appear in that ancestry, and this does not identify a specific tab or pane.
+Avoid running `rm -rf public` before `domstack watch`: that runs before domstack can check whether a watcher already owns the folder.
 
 ## `domstack sessions`
 

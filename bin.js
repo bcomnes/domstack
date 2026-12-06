@@ -12,11 +12,11 @@ import { basename, resolve, relative } from 'node:path'
 
 import process from 'process'
 import tree from 'pretty-tree'
-import { inspect } from 'util'
+import { inspect, styleText } from 'node:util'
 import { createServer, parseOptions as parseSyncOptions } from '@domstack/sync'
 
 import { DomStack } from './index.js'
-import { DestinationConflictError } from './lib/destination-claim.js'
+import { DestinationConflictError, formatDestinationConflict } from './lib/destination-claim.js'
 import { DomStackAggregateError } from './lib/helpers/domstack-aggregate-error.js'
 import { generateTreeData } from './lib/helpers/generate-tree-data.js'
 
@@ -24,7 +24,7 @@ import { createDomStackLogger } from './lib/logger.js'
 import { CliUsageError, parseCliArgs } from './lib/cli/args.js'
 import { formatCliHelp } from './lib/cli/help.js'
 import { eject } from './lib/cli/eject.js'
-import { showWatchSessions } from './lib/cli/sessions.js'
+import { describeWatchConflict, showWatchSessions } from './lib/cli/sessions.js'
 import { delegateWatchBuild, replaceWatchBuild } from './lib/cli/watch-build.js'
 import { WatchControlError } from './lib/watch/control.js'
 
@@ -201,8 +201,16 @@ function formatDiagnostic (value, colors) {
   })
 }
 
-run().catch(err => {
-  if (err instanceof DestinationConflictError || err instanceof WatchControlError) {
+run().catch(async err => {
+  if (err instanceof DestinationConflictError) {
+    const warning = `domstack: ${formatDestinationConflict(relative(process.cwd(), err.destination) || '.')}`
+    console.error(process.stderr.isTTY ? styleText('yellow', warning, { stream: process.stderr }) : warning)
+    process.exitCode = 1
+    const details = await describeWatchConflict(err.destination)
+    if (details) console.error(details)
+    return
+  }
+  if (err instanceof WatchControlError) {
     console.error(`domstack: ${err.message}`)
     process.exitCode = 1
     return
