@@ -82,6 +82,24 @@ Static file copies run separately, and changes the watcher hasn't seen yet aren'
 If a different site is already writing to that output folder, choose another folder or stop the other watch session first.
 Output folders must not be inside one another when builds are running at the same time.
 
+### Recover a stuck output claim
+
+Stop the owning build or watcher and retry first.
+If it exited without releasing its claim, use the ID printed in the error:
+
+```sh
+domstack-sync claims inspect <claim-id>
+domstack-sync claims clear <claim-id>
+```
+
+If `domstack-sync` is not on your PATH, run the same subcommand with `npm exec --package=@domstack/sync@0.2.0 -- domstack-sync`.
+`clear` refuses unless the recorded local PID is confirmed absent.
+For a stuck registry gate or ambiguous owner, stop all writers using the claim store and disable automatic restarts before running `domstack-sync claims repair --offline <gate-or-claim-id>`.
+That command previews the change; add `--confirm` to quarantine the entry without touching site output.
+
+Older DOMStack versions that use native locks do not share this claim protocol.
+Stop all writers sharing an output tree before upgrading them together.
+
 ### Stop watching and build once
 
 On macOS and Linux, use `--replace-watch` when you want to end the watch session and run a fresh build, for example with different build options.
