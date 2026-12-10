@@ -54,6 +54,23 @@ jobs:
           parallel: true
           fail-on-error: false
 
+  alpine:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test destination claims and builds on Alpine
+        shell: bash
+        run: |
+          git archive HEAD | docker run --rm -i -w /work node:26-alpine sh -ec '
+            tar -xf -
+            npm install --no-package-lock --omit=dev --workspaces=false
+            node --test --test-reporter=dot lib/destination-claim.test.js lib/builder.test.js
+          '
+
   coverage:
     needs: test
     runs-on: ubuntu-latest

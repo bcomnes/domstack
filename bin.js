@@ -16,7 +16,7 @@ import { inspect, styleText } from 'node:util'
 import { createServer, parseOptions as parseSyncOptions } from '@domstack/sync'
 
 import { DomStack } from './index.js'
-import { DestinationConflictError, formatDestinationConflict } from './lib/destination-claim.js'
+import { DestinationConflictError } from './lib/destination-claim.js'
 import { DomStackAggregateError } from './lib/helpers/domstack-aggregate-error.js'
 import { generateTreeData } from './lib/helpers/generate-tree-data.js'
 
@@ -203,11 +203,13 @@ function formatDiagnostic (value, colors) {
 
 run().catch(async err => {
   if (err instanceof DestinationConflictError) {
-    const warning = `domstack: ${formatDestinationConflict(relative(process.cwd(), err.destination) || '.')}`
+    const destination = relative(process.cwd(), err.destination) || '.'
+    const warning = `domstack: Destination is in use by another domstack build or watcher: ${destination}`
     console.error(process.stderr.isTTY ? styleText('yellow', warning, { stream: process.stderr }) : warning)
     process.exitCode = 1
-    const details = await describeWatchConflict(err.destination)
+    const details = await describeWatchConflict(err.owner.destination)
     if (details) console.error(details)
+    console.error(err.message.split('\n').slice(1).join('\n'))
     return
   }
   if (err instanceof WatchControlError) {
