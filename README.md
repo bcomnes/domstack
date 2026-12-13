@@ -4,44 +4,54 @@
 [![Actions Status](https://github.com/bcomnes/domstack/workflows/tests/badge.svg)](https://github.com/bcomnes/domstack/actions)
 [![Coverage Status](https://coveralls.io/repos/github/bcomnes/domstack/badge.svg?branch=master)](https://coveralls.io/github/bcomnes/domstack?branch=master)
 
-domstack builds static websites and multi-page apps from [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [Markdown](https://commonmark.org/), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS), and [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript).
+[dom](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)stack builds static websites and multi-page apps from [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML), [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS), and [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) and aims to help you make websites using the [web platform](https://developer.mozilla.org/en-US/docs/Web) as a freeform canvas.
+It's a [command line developer tool](https://en.wikipedia.org/wiki/Command-line_interface) appropriate for advanced technical users as well as beginners who are interested in learning web fundamentals.
 No special syntax to learn.
 No editor plugins to install.
 No complex configuration files to learn.
 Just create pages in a directory, and domstack builds your site.
-It's built around [Node.js](https://nodejs.org/) and [esbuild](https://esbuild.github.io/), with a bunch of features that are there when you need them and stay out of the way when you don't.
+
+It's built around [Node.js](https://nodejs.org/) and [esbuild](https://esbuild.github.io/), with a bunch of expected features that are there when you need them and stay out of the way when you don't.
+
+It excels at minimal single-page websites, personal websites, portfolios or blogs, small business websites, as well as sophisticated documentation websites with hundreds of thousands of Markdown documents.
 
 [Documentation](docs/) · [Examples](docs/example-projects/) · [v12 migration guide](docs/migrations/v12-migration.md) · [Discord](https://discord.gg/AVTsPRGeR9)
 
 `domstack` supports:
 
 - A natural [filesystem-based router](docs/pages/#page-files)
-- Reusable and composable [layouts](docs/layouts/) with fully customizable [templating systems](docs/layouts/#custom-layout-renderers)
-- [Markdown pages with frontmatter](docs/pages/#md-pages)
+- Reusable and composable [layouts](docs/layouts/) with library-agnostic [templating systems](docs/layouts/#custom-layout-renderers)
+- [Markdown pages with frontmatter](docs/pages/#md-pages) with template support
 - [HTML pages](docs/pages/#html-pages) (with template support)
 - [TS/JS pages](docs/pages/#ts-pages) (pages generated with anything you want)
 - A comprehensive [variable cascade system](docs/pages/#variables) (global, layout, and page variables)
-- [Static asset management](docs/assets/#static-assets)
+- [Colocated page assets](docs/assets/#static-assets), styles, and browser code
+- [Draft pages](docs/pages/#draft-pages) for blogs or WIP pages
+- Reusable [composition pages](docs/advanced/composition-pages/) for advanced multi-slide pages
 - A [live-reloading development server](docs/cli/#usage) (with cross-device sync and debugging tools)
 - Fast builds
-- Faster [incremental rebuilds](docs/implementation/#watch-mode)
+- Faster [incremental rebuilds](docs/implementation/#watch-mode) with advanced dependency tracking and caching
 - [esbuild](docs/settings/#esbuildsettingsts)-based [page](docs/pages/#page-client-bundles), [layout](docs/layouts/#layout-client-bundles), and [global client bundling](docs/global-bundles/#global-client-bundles) ([TSX/JSX supported](docs/pages/#tsx))
 - [esbuild](docs/settings/#esbuildsettingsts)-based [page](docs/pages/#page-styles), [layout](docs/layouts/#layout-styles), and [global CSS bundling](docs/global-bundles/#global-styles)
-- A [global data introspection and collection pipeline](docs/data/)
+- Zero abstraction content pages (the framework doesn't pollute your writing if you ever decide to move frameworks)
+- [Global page data](docs/data/) for efficient indexes, navigation, and feeds
 - Expressive (optional) [TypeScript support](docs/typescript/)
 - A comprehensive [build manifest](docs/advanced/output-manifest/) (for offline MPA support)
-- [Service worker support](docs/workers/#service-workers)
-- [Web worker support](docs/workers/#web-workers)
-- [Page generators](docs/generation/#generated-pages) (generate pages from other pages)
-- [Template generators](docs/generation/#templates) (generate anything from pages)
+- Framework-native [service worker support](docs/workers/#service-workers) including esbuild-based bundling
+- Framework-native [web worker support](docs/workers/#web-workers) including esbuild-based bundling
+- [Page generators](docs/generation/#generated-pages): generate pages from other pages
+- [Template generators](docs/generation/#templates): generate anything from pages
 - [Test helpers](docs/api/#test-builds)
+- A [create-app starter](https://github.com/bcomnes/create-domstack-app#readme) for new projects
 - A [default layout and stylesheet](docs/layouts/#the-default-rootlayoutts) if none are provided
+- [Ejectable defaults](docs/cli/#domstack-eject) for customization
 - Extensive [examples](docs/example-projects/), [docs](docs/), and a [cookbook](docs/cookbook/)
 
 ## Core concepts
 
-`domstack` builds pages from a `src` directory into a destination directory (usually `public`).
-Page URLs follow the source directory structure, creating a filesystem router without separate routing configuration.
+`domstack` builds pages from a `src` directory into a destination directory (default: `public`).
+The path of the page in `src` determines the URL the page is available at in the final build.
+This design makes your site's directory structure a natural file system router, without any additional mechanism or framework indirection.
 
 Given this source:
 
@@ -91,8 +101,8 @@ public/
         └── diagram.svg       # Copied alongside the page that uses it
 ```
 
-A page directory contains a `page.md`, `page.html`, or `page.ts` file.
-`README.md` may be used instead of `page.md`, making the source tree browsable on GitHub.
+A [page](docs/pages/) directory contains a `page.md`, `page.html`, or `page.ts` file.
+`README.md` may be used instead of `page.md`, making the source tree a browsable CMS on GitHub or the other forges.
 
 Pages can also have colocated assets:
 
@@ -100,24 +110,22 @@ Pages can also have colocated assets:
 - `client.ts` or `client.tsx` for page-specific browser code
 - `page.vars.ts` for page variables
 - `*.worker.ts` for web workers
+- Other [static assets](docs/assets/#static-assets), except files reserved for processing (`.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.css`, `.html`, and `.md`)
 
 > [!NOTE]
 > Wherever you see `.ts` being used, you can also use `.js`.
 Type checking is supported in both file types.
 See [Supported file types](docs/typescript/#supported-file-types) for all available extensions.
 
-Layouts wrap page content in complete HTML documents.
-The `root` layout is the default, while pages can select another layout through the `layout` variable.
-Global styles, browser code, and variables apply across the site regardless of where their files live in `src`.
+[Layouts](docs/layouts/) wrap page content in complete HTML documents.
+The `root` layout is the default, while pages can select another layout through the `layout` page variable.
+Global entry files can live anywhere under `src`: `global.css` and `global.client.ts` are included on every page, while `global.vars.ts` provides default variables that pages can override.
 
-Templates and other advanced features can generate additional output as needed.
-The [documentation](docs/) covers each convention in detail.
-
-`domstack` ships with sane defaults, so you can point it at a standard [Markdown-documented repository](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github) and build a website with near-zero preparation.
+`domstack` ships with sane defaults, so you can point it at a standard [Markdown-documented repository](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github) and build a website with [near-zero preparation](https://github.com/bcomnes/domstack/tree/master/examples/default-layout).
 
 ## Installation and first build
 
-Use Node.js 22.22+ within the 22.x release line, or Node.js 24 or newer, with npm 10 or newer.
+Use [Node.js](https://nodejs.org/) LTS or newer.
 
 ### Create a new app
 
@@ -126,7 +134,7 @@ Start a new project with the [domstack starter](https://github.com/bcomnes/creat
 ```sh
 npm create @domstack/app@latest my-app
 cd my-app
-npm run dev
+npm start
 ```
 
 The starter prompts for TypeScript or JavaScript and optional JSX, Tailwind CSS, and deployment support.
@@ -142,38 +150,7 @@ npm run build
 
 See the [starter options](https://github.com/bcomnes/create-domstack-app#options) for non-interactive setup and other choices.
 
-### Manual setup alternative
-
-To start without the generator, install domstack and create a page yourself.
-The v12 prerelease is published under the `beta` npm tag.
-
-In a new project directory:
-
-```sh
-npm init -y
-npm install --save-dev @domstack/static@beta
-mkdir src
-```
-
-Create `src/page.md`:
-
-```markdown
-# Hello, web
-
-This page is built with domstack.
-```
-
-Build the site:
-
-```sh
-npx domstack
-```
-
-The generated page is `public/index.html`, rendered with the bundled default layout and stylesheet.
-`npx domstack build` is an explicit alias for the default build.
-Run `npx domstack watch` to rebuild on changes, then open the local development server's URL for live reload.
-Use `npx domstack watch --no-serve` to watch without a server, or `npx domstack serve` to build once and preview production output without watching or live reload.
-See the [CLI reference](docs/cli/) for command options and ejecting the defaults.
+To set up a project without the generator, see [domstack from scratch](docs/from-scratch/).
 
 ## Links
 
