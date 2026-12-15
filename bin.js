@@ -93,24 +93,34 @@ async function run () {
 
   const preferredPort = argv['port'] ? Number(argv['port']) : undefined
 
-  process.once('SIGINT', quit)
-  process.once('SIGTERM', quit)
+  const shutdownSignals = /** @type {const} */ (['SIGINT', 'SIGTERM', 'SIGHUP'])
+  function removeSignals () {
+    for (const signal of shutdownSignals) process.off(signal, quit)
+  }
+  for (const signal of shutdownSignals) process.on(signal, quit)
 
   async function quit () {
     if (quitting) return
     quitting = true
-    await buildWork?.catch(() => {})
-    if (domStack.watching) {
-      await domStack.stopWatching()
-      logger.info('Watching stopped')
+    try {
+      await buildWork?.catch(() => {})
+      if (domStack.watching) {
+        await domStack.stopWatching()
+        logger.info('Watching stopped')
+      }
+      if (buildServer) {
+        await buildServer.exit()
+        buildServer = null
+        logger.info('Server stopped')
+      }
+      removeSignals()
+      logger.info('Quitting cleanly')
+      process.exit(0)
+    } catch (err) {
+      removeSignals()
+      logger.error(formatDiagnostic(err, Boolean(process.stdout.isTTY)))
+      process.exit(1)
     }
-    if (buildServer) {
-      await buildServer.exit()
-      buildServer = null
-      logger.info('Server stopped')
-    }
-    logger.info('Quitting cleanly')
-    process.exit(0)
   }
 
   async function buildSite () {
@@ -144,6 +154,8 @@ async function run () {
           snippet: false,
         })
         logger.info(`Serving ${relative(cwd, dest)} without watching. Press Ctrl-C to stop.`)
+      } else {
+        removeSignals()
       }
     } catch (err) {
       if (err instanceof DestinationConflictError || err instanceof WatchControlError) throw err
