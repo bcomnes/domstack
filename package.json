@@ -106,7 +106,7 @@
     "async-neocities": "^5.0.1",
     "cheerio": "^1.0.0-rc.10",
     "installed-check": "^11.0.0",
-    "jsonfeed-to-atom": "^1.2.5",
+    "jsonfeed-to-atom": "^2.0.0",
     "mermaid": "^12.0.0",
     "neostandard": "^0.14.1",
     "npm-run-all2": "^9.0.2",
